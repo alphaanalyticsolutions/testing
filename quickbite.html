@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Is QuickBite really recovering? Yashraj Sharma</title>
+<meta name="description" content="A food delivery app after a food safety crisis: 144,113 orders analysed in Python, MySQL and Power BI, and why its recovery had not started.">
+<meta property="og:title" content="Is QuickBite really recovering? Yashraj Sharma">
+<meta property="og:description" content="A food delivery app after a food safety crisis: 144,113 orders analysed in Python, MySQL and Power BI, and why its recovery had not started.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="img/share.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#047258">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23037434'/%3E%3Cpath d='M8 17l6 6L25 9' fill='none' stroke='%23fff' stroke-width='4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<link rel="preload" href="fonts/AnekLatin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+<script>(function(d){d.classList.add('js');try{var t=localStorage.getItem('ys-theme'),p=localStorage.getItem('ys-palette');if(t&&t!=='auto')d.dataset.theme=t;if(p&&p!=='tea')d.dataset.palette=p}catch(e){}})(document.documentElement)</script>
+</head>
+<body>
+<div class="themes" id="themes" popover aria-labelledby="themes-h"><div class="themes-top"><p id="themes-h">Colours</p><p class="sw-name" aria-hidden="true">Tea garden</p><button class="themes-x" popovertarget="themes" popovertargetaction="hide" aria-label="Close"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div><div class="sws" role="radiogroup" aria-labelledby="themes-h"><button class="sw" role="radio" aria-checked="false" tabindex="-1" data-p="tea" aria-label="Tea garden"><i data-palette="tea"></i></button><button class="sw" role="radio" aria-checked="false" tabindex="-1" data-p="ledger" aria-label="Ledger red"><i data-palette="ledger"></i></button><button class="sw" role="radio" aria-checked="false" tabindex="-1" data-p="ember" aria-label="Ember"><i data-palette="ember"></i></button><button class="sw" role="radio" aria-checked="false" tabindex="-1" data-p="sunset" aria-label="Sunset"><i data-palette="sunset"></i></button><button class="sw" role="radio" aria-checked="false" tabindex="-1" data-p="saffron" aria-label="Saffron"><i data-palette="saffron"></i></button><button class="sw" role="radio" aria-checked="false" tabindex="-1" data-p="chai" aria-label="Chai"><i data-palette="chai"></i></button><button class="sw" role="radio" aria-checked="false" tabindex="-1" data-p="mehendi" aria-label="Mehendi"><i data-palette="mehendi"></i></button><button class="sw" role="radio" aria-checked="false" tabindex="-1" data-p="forest" aria-label="Forest"><i data-palette="forest"></i></button><button class="sw" role="radio" aria-checked="false" tabindex="-1" data-p="emerald" aria-label="Emerald"><i data-palette="emerald"></i></button><button class="sw" role="radio" aria-checked="false" tabindex="-1" data-p="lagoon" aria-label="Lagoon"><i data-palette="lagoon"></i></button><button class="sw" role="radio" aria-checked="false" tabindex="-1" data-p="peacock" aria-label="Peacock"><i data-palette="peacock"></i></button><button class="sw" role="radio" aria-checked="false" tabindex="-1" data-p="ocean" aria-label="Ocean"><i data-palette="ocean"></i></button><button class="sw" role="radio" aria-checked="false" tabindex="-1" data-p="monsoon" aria-label="Monsoon"><i data-palette="monsoon"></i></button><button class="sw" role="radio" aria-checked="false" tabindex="-1" data-p="cobalt" aria-label="Cobalt"><i data-palette="cobalt"></i></button><button class="sw" role="radio" aria-checked="false" tabindex="-1" data-p="midnight" aria-label="Midnight"><i data-palette="midnight"></i></button><button class="sw" role="radio" aria-checked="false" tabindex="-1" data-p="indigo" aria-label="Indigo"><i data-palette="indigo"></i></button><button class="sw" role="radio" aria-checked="false" tabindex="-1" data-p="aurora" aria-label="Aurora"><i data-palette="aurora"></i></button><button class="sw" role="radio" aria-checked="false" tabindex="-1" data-p="royal" aria-label="Royal"><i data-palette="royal"></i></button><button class="sw" role="radio" aria-checked="false" tabindex="-1" data-p="holi" aria-label="Holi"><i data-palette="holi"></i></button><button class="sw" role="radio" aria-checked="false" tabindex="-1" data-p="orchid" aria-label="Orchid"><i data-palette="orchid"></i></button><button class="sw" role="radio" aria-checked="false" tabindex="-1" data-p="jamun" aria-label="Jamun"><i data-palette="jamun"></i></button><button class="sw" role="radio" aria-checked="false" tabindex="-1" data-p="dusk" aria-label="Dusk"><i data-palette="dusk"></i></button><button class="sw" role="radio" aria-checked="false" tabindex="-1" data-p="neon" aria-label="Neon night"><i data-palette="neon"></i></button><button class="sw" role="radio" aria-checked="false" tabindex="-1" data-p="berry" aria-label="Berry"><i data-palette="berry"></i></button><button class="sw" role="radio" aria-checked="false" tabindex="-1" data-p="rose" aria-label="Rose"><i data-palette="rose"></i></button><button class="sw" role="radio" aria-checked="false" tabindex="-1" data-p="graphite" aria-label="Graphite"><i data-palette="graphite"></i></button><button class="sw" role="radio" aria-checked="false" tabindex="-1" data-p="ink" aria-label="Ink and red"><i data-palette="ink"></i></button></div><div class="themes-end"><div class="modes" role="radiogroup" aria-label="Brightness"><button class="mode" role="radio" aria-checked="false" tabindex="-1" data-m="auto">Auto</button><button class="mode" role="radio" aria-checked="false" tabindex="-1" data-m="light">Light</button><button class="mode" role="radio" aria-checked="false" tabindex="-1" data-m="dark">Dark</button></div><button class="btn" data-shuffle>Surprise me</button></div></div>
+<header class="cover case-head">
+  <a class="skip" href="#main">Skip to content</a>
+  <nav class="nav wrap" aria-label="Main">
+    <a class="name" href="index.html">Yashraj Sharma</a>
+    <ul><li><a href="index.html#work">Work</a></li><li class="wide-only"><a href="index.html#skills">Skills</a></li><li class="narrow-hide"><a href="index.html#about">About</a></li><li><a href="resume.html">Résumé</a></li><li class="wide-only"><a href="#contact">Contact</a></li><li><button class="pick" popovertarget="themes" aria-label="Change colours"><i></i><span>Colours</span></button></li></ul>
+  </nav>
+  <div class="wrap">
+    <h1>Is QuickBite really recovering?</h1>
+    <p class="lead">After a food safety scare in June 2025, this food delivery app’s orders seemed to bounce back. I tested that against 144,113 orders. Measured per day, the recovery hadn’t started.</p>
+    <dl class="facts">
+      <div><dt>Data</dt><dd>144,113 orders, 100,250 customers</dd></div>
+      <div><dt>Period</dt><dd>January to September 2025</dd></div>
+      <div><dt>Cities</dt><dd>8, from Bengaluru to Kolkata</dd></div>
+      <div><dt>Tools</dt><dd>Python, MySQL, Power BI</dd></div>
+    </dl>
+    <div class="btns"><a class="btn full" href="https://github.com/yashraj-DS/quickbite-crisis-recovery-analysis">Code and data on GitHub</a><a class="btn" href="files/QuickBite_Recovery_Report.pdf">Read the 8-page report</a></div>
+  </div>
+</header>
+
+<main id="main">
+  <article class="case wrap">
+    <section>
+      <h2>Recovery months sold less than the crisis month</h2>
+      <p>The obvious comparison says orders nearly tripled, from 8,785 in the crisis to 24,656 in recovery. But the crisis is June alone, and recovery is three months long. Divide by the days in each phase and the story flips.</p>
+      <div class="wide pb" id="pb">
+        <div class="pb-top">
+          <p class="pb-say" aria-live="polite">Counted per phase, recovery looks almost three times bigger than the crisis.</p>
+          <button class="btn full" hidden>Count per day instead</button>
+        </div>
+        <p class="pb-unit">Orders in each phase</p>
+        <ul class="hb">
+          <li class="pre"><span class="l">Before the crisis<small>January to May, 151 days</small></span><span class="b"><i style="width:100%"></i></span><b data-t="110,672" data-d="733">110,672</b></li>
+          <li class="cri"><span class="l">Crisis<small>June, 30 days</small></span><span class="b"><i style="width:7.94%"></i></span><b data-t="8,785" data-d="293">8,785</b></li>
+          <li class="rec"><span class="l">Recovery<small>July to September, 92 days</small></span><span class="b"><i style="width:22.28%"></i></span><b data-t="24,656" data-d="268">24,656</b></li>
+        </ul>
+      </div>
+      <p>Month by month it is the same. June averaged 293 orders a day. July, August and September averaged 270, 260 and 275. The crisis never ended; it settled at a lower level.</p>
+      <figure class="wide nb">
+        <a href="img/quickbite/nb-034.webp"><img src="img/quickbite/nb-034.webp" width="1589" height="1014" loading="lazy" alt="Notebook chart, four panels by month: orders and revenue drop in June and stay flat to September, customers per month fall from about 21,000 to 8,000, and cancellations rise from about 3.4% to 7%"></a>
+        <figcaption class="cap">From my notebook. Cancellations got worse after the crisis too: 6.4% in June, then 7.1%, 7.1% and 6.9%.</figcaption>
+      </figure>
+    </section>
+
+    <section>
+      <h2>Bad ratings came from the food, not late deliveries</h2>
+      <p>The average rating fell from 4.50 before the crisis to 2.58 in June, and it kept falling to 2.31 by September. Slow delivery is the easy suspect, since 88% of orders arrived late. But in every phase, late and on-time orders got the same rating.</p>
+      <div class="wide scroll">
+        <table class="grid" style="max-width:820px">
+          <caption>Average rating by delivery time</caption>
+          <thead><tr><th scope="col">Phase</th><th scope="col">On time</th><th scope="col">Late</th><th scope="col">Rated orders</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Before the crisis</th><td>4.50</td><td>4.51</td><td>53,333</td></tr>
+            <tr><th scope="row">Crisis</th><td>2.63</td><td>2.58</td><td>4,095</td></tr>
+            <tr><th scope="row">Recovery</th><td>2.50</td><td>2.46</td><td>11,397</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p style="margin-top:28px">The reviews say what changed. In recovery the most common complaint was “Food quality is not good”, in 1,436 reviews, followed by “Food safety issue” in 819. Customers were judging the food, not the wait.</p>
+      <figure class="wide nb">
+        <a href="img/quickbite/nb-092.webp"><img src="img/quickbite/nb-092.webp" width="1489" height="495" loading="lazy" alt="Notebook chart: bars for on-time and late ratings are the same height in each phase, and a scatter of delay against rating shows no slope"></a>
+        <figcaption class="cap">From my notebook: rating against delivery delay, in minutes. Ratings drop by phase, not by delay.</figcaption>
+      </figure>
+    </section>
+
+    <section>
+      <h2>Deliveries are as slow as in the crisis, everywhere</h2>
+      <p>A delivery took 39.5 minutes on average before the crisis, 60.4 in June, and still 60.0 three months later. On-time delivery fell from 43.6% to 11.9% and recovery reached only 12.4%. It is the one measure where recovery and crisis are the same.</p>
+      <p>Every city changed on the same day, with 86% to 89% of orders late in each, so this is a platform-wide problem. My notebook found delivery partners ranging from 0% to 91% on time and suggested retraining the worst. I checked that against chance: each partner made only about 9 deliveries, and random luck alone produces the same spread. Ranking partners on so few deliveries would punish the unlucky ones.</p>
+      <figure class="wide nb">
+        <a href="img/quickbite/nb-063.webp"><img src="img/quickbite/nb-063.webp" width="1461" height="451" loading="lazy" alt="Notebook chart: actual delivery time jumps from about 40 to 60 minutes in June while expected time rises only to 42, and delay box plots for crisis and recovery sit well above zero"></a>
+        <figcaption class="cap">From my notebook: actual against promised delivery time, and the spread of delays in each phase.</figcaption>
+      </figure>
+    </section>
+
+    <section>
+      <h2>Customers are half as likely to come back</h2>
+      <p>My notebook counts 69,739 customers who ordered before the crisis and never again. That sounds like 83% of the customer base walked away. But most people order from a food app rarely: even before the crisis, most of January’s customers didn’t order again within four months.</p>
+      <div class="wide back-rate">
+        <p class="fig-title">Customers who ordered again within four months</p>
+        <ul class="hb">
+          <li><span class="l">Ordered in January<small>came back February to May</small></span><span class="b"><i style="width:37.1%"></i></span><b>37.1%</b></li>
+          <li class="hot"><span class="l">Ordered in May<small>came back June to September</small></span><span class="b"><i style="width:16.6%"></i></span><b>16.6%</b></li>
+        </ul>
+        <p class="cap">8,006 of 21,564 January customers, against 3,436 of 20,726 in May. I added this comparison after the notebook.</p>
+      </div>
+      <p>So the crisis didn’t turn every customer away, but it cut the chance of a return by more than half. Winning back lapsed customers is still the biggest lever, and now there is a target to measure it against.</p>
+      <figure class="wide nb">
+        <a href="img/quickbite/nb-074.webp"><img src="img/quickbite/nb-074.webp" width="1489" height="495" loading="lazy" alt="Notebook chart of four campaign segments: trust rebuild 69,739 customers, loyalty reward 10,558, discount re-engagement 7,503 and safety assurance 3,917, each spending about 410 to 435 rupees before the crisis"></a>
+        <figcaption class="cap">From my notebook: customers grouped for win-back campaigns. A customer can fall into more than one group.</figcaption>
+      </figure>
+    </section>
+
+    <section>
+      <h2>Growth is being paid for</h2>
+      <p>Customers who found QuickBite by themselves placed 55% of orders before the crisis and 42% in recovery. Customers from paid ads went from 20% to 34%. The orders that did come back cost more to win.</p>
+      <div class="wide scroll">
+        <table class="grid" style="max-width:820px">
+          <caption>Share of orders, by how the customer first signed up</caption>
+          <thead><tr><th scope="col">Channel</th><th scope="col">Before</th><th scope="col">Crisis</th><th scope="col">Recovery</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Organic</th><td>55.1%</td><td>50.9%</td><td>41.8%</td></tr>
+            <tr class="hit"><th scope="row">Paid ads</th><td>20.1%</td><td>24.0%</td><td>33.9%</td></tr>
+            <tr><th scope="row">Referral</th><td>14.9%</td><td>14.3%</td><td>12.5%</td></tr>
+            <tr><th scope="row">Social</th><td>9.9%</td><td>10.8%</td><td>11.8%</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p style="margin-top:28px">Each customer’s orders were worth about the same whatever the channel. An ANOVA test found no real difference in order value (p = 0.23).</p>
+    </section>
+
+    <section>
+      <h2>The Power BI dashboard</h2>
+      <p>Six pages for QuickBite’s managers, filtered by phase, month, city, signup channel, restaurant type and cuisine.</p>
+      <div class="wide dash" id="dash">
+        <div class="tabs scroll" role="tablist" aria-label="Dashboard pages"><button role="tab" id="dt-overview" aria-controls="dp-overview" aria-selected="true" tabindex="0">Overview</button><button role="tab" id="dt-customers" aria-controls="dp-customers" aria-selected="false" tabindex="-1">Customers</button><button role="tab" id="dt-orders" aria-controls="dp-orders" aria-selected="false" tabindex="-1">Orders</button><button role="tab" id="dt-delivery" aria-controls="dp-delivery" aria-selected="false" tabindex="-1">Delivery</button><button role="tab" id="dt-restaurants" aria-controls="dp-restaurants" aria-selected="false" tabindex="-1">Restaurants</button><button role="tab" id="dt-reviews" aria-controls="dp-reviews" aria-selected="false" tabindex="-1">Reviews</button></div>
+        <figure role="tabpanel" id="dp-overview" aria-labelledby="dt-overview"><a href="img/quickbite/dash-overview.webp"><img src="img/quickbite/dash-overview.webp" width="969" height="562" loading="lazy" alt="Power BI page. Executive overview: orders, active customers, rating, delivery time, revenue and cancellations against the pre-crisis level, with a written summary. This screenshot is filtered to customers who came from paid ads."></a><figcaption class="cap">Executive overview: orders, active customers, rating, delivery time, revenue and cancellations against the pre-crisis level, with a written summary. This screenshot is filtered to customers who came from paid ads.</figcaption></figure>
+        <figure role="tabpanel" id="dp-customers" aria-labelledby="dt-customers" hidden><a href="img/quickbite/dash-customers.webp"><img src="img/quickbite/dash-customers.webp" width="886" height="553" loading="lazy" alt="Power BI page. Customer insights: signups by phase, customers lost, retained and new, signup channel mix in each phase, and customer value groups."></a><figcaption class="cap">Customer insights: signups by phase, customers lost, retained and new, signup channel mix in each phase, and customer value groups.</figcaption></figure>
+        <figure role="tabpanel" id="dp-orders" aria-labelledby="dt-orders" hidden><a href="img/quickbite/dash-orders.webp"><img src="img/quickbite/dash-orders.webp" width="966" height="565" loading="lazy" alt="Power BI page. Order analytics: monthly orders and revenue, order value, cancellations, busy days and hours, top cuisines and orders by city."></a><figcaption class="cap">Order analytics: monthly orders and revenue, order value, cancellations, busy days and hours, top cuisines and orders by city.</figcaption></figure>
+        <figure role="tabpanel" id="dp-delivery" aria-labelledby="dt-delivery" hidden><a href="img/quickbite/dash-delivery.webp"><img src="img/quickbite/dash-delivery.webp" width="964" height="606" loading="lazy" alt="Power BI page. Delivery performance: delivery time and on-time rate across the year, delay distribution, delivery time by city and partners by on-time rate."></a><figcaption class="cap">Delivery performance: delivery time and on-time rate across the year, delay distribution, delivery time by city and partners by on-time rate.</figcaption></figure>
+        <figure role="tabpanel" id="dp-restaurants" aria-labelledby="dt-restaurants" hidden><a href="img/quickbite/dash-restaurants.webp"><img src="img/quickbite/dash-restaurants.webp" width="906" height="457" loading="lazy" alt="Power BI page. Restaurant partners: monthly restaurant revenue, top restaurants by phase, preparation times and inactive restaurants by city."></a><figcaption class="cap">Restaurant partners: monthly restaurant revenue, top restaurants by phase, preparation times and inactive restaurants by city.</figcaption></figure>
+        <figure role="tabpanel" id="dp-reviews" aria-labelledby="dt-reviews" hidden><a href="img/quickbite/dash-reviews.webp"><img src="img/quickbite/dash-reviews.webp" width="808" height="610" loading="lazy" alt="Power BI page. Feedback and sentiment: rating and sentiment by month, reviews by star rating, negative reviews by city and top complaints by phase."></a><figcaption class="cap">Feedback and sentiment: rating and sentiment by month, reviews by star rating, negative reviews by city and top complaints by phase.</figcaption></figure>
+      </div>
+    </section>
+
+    <section>
+      <h2>How I built it</h2>
+      <ol class="steps">
+        <li><b>Cleaned eight raw tables in pandas:</b> orders, order items, customers, restaurants, menu items, delivery partners, delivery times and ratings. I fixed date formats and dropped duplicate and empty reviews.</li>
+        <li><b>Modelled them in MySQL</b> with primary and foreign keys. Some orders pointed to customers who didn’t exist, which blocked the keys, so I traced and removed them first.</li>
+        <li><b>Answered the challenge’s ten business questions in SQL</b> with CTEs, CASE logic for the phases and window functions.</li>
+        <li><b>Explored the data in Python.</b> A t-test confirmed the delivery slowdown was real (p &lt; 0.001), and an ANOVA showed order value didn’t depend on signup channel.</li>
+        <li><b>Built the dashboard and an 8-page report</b> with recommendations for QuickBite’s managers.</li>
+      </ol>
+      <div class="wide"><pre><code>-- Before adding foreign keys: orders whose customer doesn't exist
+SELECT COUNT(DISTINCT fo.customer_id) AS unknown_customers
+FROM fact_orders fo
+LEFT JOIN dim_customer dc ON fo.customer_id = dc.customer_id
+WHERE dc.customer_id IS NULL;
+
+-- Time since each customer's previous order
+SELECT customer_id, order_timestamp,
+       LAG(order_timestamp, 1) OVER (PARTITION BY customer_id ORDER BY order_timestamp) AS prev_orderdate
+FROM orders;</code></pre></div>
+      <p class="links wide" style="margin-top:20px">
+        <a href="https://github.com/yashraj-DS/quickbite-crisis-recovery-analysis/tree/Notebooks">Python notebooks</a>
+        <a href="https://github.com/yashraj-DS/quickbite-crisis-recovery-analysis/tree/Sql-files">SQL files</a>
+        <a href="https://github.com/yashraj-DS/quickbite-crisis-recovery-analysis/tree/Cleaned-Dataset-from-Database">Cleaned data</a>
+        <a href="https://github.com/yashraj-DS/quickbite-crisis-recovery-analysis/tree/Presentations">Slides and video</a>
+      </p>
+    </section>
+
+    <section>
+      <h2>What I’d tell QuickBite</h2>
+      <ol class="steps">
+        <li><b>Don’t call it a recovery yet.</b> Track orders per day, not per phase. The first goal is to get back above June’s 293 a day; the old normal was 733.</li>
+        <li><b>Fix food quality and safety first, and say so publicly.</b> That is what reviews complain about. Faster delivery alone won’t lift ratings.</li>
+        <li><b>Look for the system fault in delivery.</b> Every city slowed on the same day, so check dispatch, routing and partner numbers before blaming individual riders.</li>
+        <li><b>Win back lapsed customers, and measure it.</b> The four-month return rate is 16.6%; before the crisis it was 37.1%.</li>
+        <li><b>Watch what paid growth costs.</b> Paid ads now bring in a third of orders, up from a fifth.</li>
+      </ol>
+    </section>
+
+    <section>
+      <h2>What this can’t tell you</h2>
+      <ul class="dots">
+        <li>The data is a practice set from the Codebasics Resume Project Challenge, not a real company’s records.</li>
+        <li>Only 48% of orders have a rating, and people who had a bad experience may be more likely to leave one.</li>
+        <li>Each restaurant averages just 7 orders in nine months, too few to rank individual restaurants with any confidence.</li>
+      </ul>
+    </section>
+
+    <section>
+      <h2>More from the notebook</h2>
+      <p>The rest of the charts I made along the way. Use the arrows or swipe.</p>
+      <div class="wide gal" id="gal">
+        <div class="gal-bar"><button class="btn" data-dir="-1" aria-label="Previous chart">Previous</button><button class="btn" data-dir="1" aria-label="Next chart">Next</button></div>
+        <div class="gal-track" tabindex="0" aria-label="Notebook charts"><figure class="gal-item"><a href="img/quickbite/nb-015.webp"><img src="img/quickbite/nb-015.webp" width="1590" height="505" loading="lazy" alt="Notebook chart. Orders, revenue and cancellation rate in each phase."></a><figcaption>Orders, revenue and cancellation rate in each phase.</figcaption></figure><figure class="gal-item"><a href="img/quickbite/nb-029.webp"><img src="img/quickbite/nb-029.webp" width="1490" height="789" loading="lazy" alt="Notebook chart. Daily orders and revenue. The drop happens overnight on 1 June."></a><figcaption>Daily orders and revenue. The drop happens overnight on 1 June.</figcaption></figure><figure class="gal-item"><a href="img/quickbite/nb-031.webp"><img src="img/quickbite/nb-031.webp" width="1600" height="349" loading="lazy" alt="Notebook chart. Weekly orders and average order value. Order value barely moves; the number of orders does."></a><figcaption>Weekly orders and average order value. Order value barely moves; the number of orders does.</figcaption></figure><figure class="gal-item"><a href="img/quickbite/nb-037.webp"><img src="img/quickbite/nb-037.webp" width="1600" height="404" loading="lazy" alt="Notebook chart. Orders by day and hour in each phase. Dinner stays the busiest time. Each panel has its own colour scale."></a><figcaption>Orders by day and hour in each phase. Dinner stays the busiest time. Each panel has its own colour scale.</figcaption></figure><figure class="gal-item"><a href="img/quickbite/nb-087.webp"><img src="img/quickbite/nb-087.webp" width="1589" height="990" loading="lazy" alt="Notebook chart. Rating and sentiment by month, review mix by phase, and the share of ratings below 3."></a><figcaption>Rating and sentiment by month, review mix by phase, and the share of ratings below 3.</figcaption></figure><figure class="gal-item"><a href="img/quickbite/nb-089.webp"><img src="img/quickbite/nb-089.webp" width="1600" height="443" loading="lazy" alt="Notebook chart. How ratings were spread in each phase: mostly 4 to 5 stars before, 1 to 3 after."></a><figcaption>How ratings were spread in each phase: mostly 4 to 5 stars before, 1 to 3 after.</figcaption></figure><figure class="gal-item"><a href="img/quickbite/nb-065.webp"><img src="img/quickbite/nb-065.webp" width="1219" height="397" loading="lazy" alt="Notebook chart. Share of deliveries on time in each phase."></a><figcaption>Share of deliveries on time in each phase.</figcaption></figure><figure class="gal-item"><a href="img/quickbite/nb-068.webp"><img src="img/quickbite/nb-068.webp" width="1600" height="530" loading="lazy" alt="Notebook chart. Share of late deliveries by city. Every city moved together."></a><figcaption>Share of late deliveries by city. Every city moved together.</figcaption></figure><figure class="gal-item"><a href="img/quickbite/nb-050.webp"><img src="img/quickbite/nb-050.webp" width="1600" height="528" loading="lazy" alt="Notebook chart. Orders by city and by cuisine. No city or cuisine was spared."></a><figcaption>Orders by city and by cuisine. No city or cuisine was spared.</figcaption></figure><figure class="gal-item"><a href="img/quickbite/nb-022.webp"><img src="img/quickbite/nb-022.webp" width="1089" height="390" loading="lazy" alt="Notebook chart. Average order value by city, between ₹320 and ₹345 in every phase."></a><figcaption>Average order value by city, between ₹320 and ₹345 in every phase.</figcaption></figure><figure class="gal-item"><a href="img/quickbite/nb-025.webp"><img src="img/quickbite/nb-025.webp" width="1390" height="490" loading="lazy" alt="Notebook chart. New customers by signup channel and phase, and customers by city."></a><figcaption>New customers by signup channel and phase, and customers by city.</figcaption></figure><figure class="gal-item"><a href="img/quickbite/nb-080.webp"><img src="img/quickbite/nb-080.webp" width="1589" height="985" loading="lazy" alt="Notebook chart. Restaurants: top cuisines, rating against cancellations, restaurants against cloud kitchens, top restaurants in recovery."></a><figcaption>Restaurants: top cuisines, rating against cancellations, restaurants against cloud kitchens, top restaurants in recovery.</figcaption></figure><figure class="gal-item"><a href="img/quickbite/nb-096.webp"><img src="img/quickbite/nb-096.webp" width="1600" height="560" loading="lazy" alt="Notebook chart. Signup channel of the customers behind each phase’s orders."></a><figcaption>Signup channel of the customers behind each phase’s orders.</figcaption></figure></div>
+      </div>
+    </section>
+  </article>
+
+  <nav class="wrap next" aria-label="More projects" style="padding-bottom:var(--gap)">
+    <a href="loan-approval.html">How strict should a bank be with loans?</a>
+    <a href="google-ads.html">Did this ad campaign really peak in November?</a>
+  </nav>
+</main>
+
+<footer class="cover back" id="contact">
+  <div class="wrap">
+    <h2>Hiring a data analyst?</h2>
+    <p class="lead">Send me the role, or a dataset you’d like a second look at. I reply within 24 hours.</p>
+    <a class="mail" href="mailto:yashrajsh1234@gmail.com">yashrajsh1234@gmail.com</a>
+    <div class="btns">
+      <button class="btn full" data-copy="yashrajsh1234@gmail.com">Copy email</button>
+      <a class="btn" href="https://linkedin.com/in/yashraj-sharma-4a87ab348">LinkedIn</a>
+      <a class="btn" href="https://github.com/yashraj-DS">GitHub</a>
+      <a class="btn" href="resume.html">Résumé</a>
+    </div>
+    <div class="foot"><span>Yashraj Sharma, New Delhi</span><button popovertarget="themes">Change colours or dark mode</button></div>
+  </div>
+</footer>
+<script src="site.js"></script>
+</body>
+</html>

@@ -1,0 +1,641 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>A task assigned is not a task managed. Yashraj Sharma</title>
+<meta name="description" content="DelegationPro, a task delegation and performance scorecard web app built on Google Sheets and Apps Script.">
+<meta property="og:title" content="A task assigned is not a task managed. Yashraj Sharma">
+<meta property="og:description" content="DelegationPro, a task delegation and performance scorecard web app built on Google Sheets and Apps Script.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="img/share.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#047258">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23037434'/%3E%3Cpath d='M8 17l6 6L25 9' fill='none' stroke='%23fff' stroke-width='4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<link rel="preload" href="fonts/AnekLatin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+<script>(function(d){d.classList.add('js');try{var t=localStorage.getItem('ys-theme'),p=localStorage.getItem('ys-palette');if(t&&t!=='auto')d.dataset.theme=t;if(p&&p!=='tea')d.dataset.palette=p}catch(e){}})(document.documentElement)</script>
+</head>
+<body>
+<div class="themes" id="themes" popover aria-labelledby="themes-h"><div class="themes-top"><p id="themes-h">Colours</p><p class="sw-name" aria-hidden="true">Tea garden</p><button class="themes-x" popovertarget="themes" popovertargetaction="hide" aria-label="Close"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div><div class="sws" role="radiogroup" aria-labelledby="themes-h"><button class="sw" role="radio" aria-checked="false" tabindex="-1" data-p="tea" aria-label="Tea garden"><i data-palette="tea"></i></button><button class="sw" role="radio" aria-checked="false" tabindex="-1" data-p="ledger" aria-label="Ledger red"><i data-palette="ledger"></i></button><button class="sw" role="radio" aria-checked="false" tabindex="-1" data-p="ember" aria-label="Ember"><i data-palette="ember"></i></button><button class="sw" role="radio" aria-checked="false" tabindex="-1" data-p="sunset" aria-label="Sunset"><i data-palette="sunset"></i></button><button class="sw" role="radio" aria-checked="false" tabindex="-1" data-p="saffron" aria-label="Saffron"><i data-palette="saffron"></i></button><button class="sw" role="radio" aria-checked="false" tabindex="-1" data-p="chai" aria-label="Chai"><i data-palette="chai"></i></button><button class="sw" role="radio" aria-checked="false" tabindex="-1" data-p="mehendi" aria-label="Mehendi"><i data-palette="mehendi"></i></button><button class="sw" role="radio" aria-checked="false" tabindex="-1" data-p="forest" aria-label="Forest"><i data-palette="forest"></i></button><button class="sw" role="radio" aria-checked="false" tabindex="-1" data-p="emerald" aria-label="Emerald"><i data-palette="emerald"></i></button><button class="sw" role="radio" aria-checked="false" tabindex="-1" data-p="lagoon" aria-label="Lagoon"><i data-palette="lagoon"></i></button><button class="sw" role="radio" aria-checked="false" tabindex="-1" data-p="peacock" aria-label="Peacock"><i data-palette="peacock"></i></button><button class="sw" role="radio" aria-checked="false" tabindex="-1" data-p="ocean" aria-label="Ocean"><i data-palette="ocean"></i></button><button class="sw" role="radio" aria-checked="false" tabindex="-1" data-p="monsoon" aria-label="Monsoon"><i data-palette="monsoon"></i></button><button class="sw" role="radio" aria-checked="false" tabindex="-1" data-p="cobalt" aria-label="Cobalt"><i data-palette="cobalt"></i></button><button class="sw" role="radio" aria-checked="false" tabindex="-1" data-p="midnight" aria-label="Midnight"><i data-palette="midnight"></i></button><button class="sw" role="radio" aria-checked="false" tabindex="-1" data-p="indigo" aria-label="Indigo"><i data-palette="indigo"></i></button><button class="sw" role="radio" aria-checked="false" tabindex="-1" data-p="aurora" aria-label="Aurora"><i data-palette="aurora"></i></button><button class="sw" role="radio" aria-checked="false" tabindex="-1" data-p="royal" aria-label="Royal"><i data-palette="royal"></i></button><button class="sw" role="radio" aria-checked="false" tabindex="-1" data-p="holi" aria-label="Holi"><i data-palette="holi"></i></button><button class="sw" role="radio" aria-checked="false" tabindex="-1" data-p="orchid" aria-label="Orchid"><i data-palette="orchid"></i></button><button class="sw" role="radio" aria-checked="false" tabindex="-1" data-p="jamun" aria-label="Jamun"><i data-palette="jamun"></i></button><button class="sw" role="radio" aria-checked="false" tabindex="-1" data-p="dusk" aria-label="Dusk"><i data-palette="dusk"></i></button><button class="sw" role="radio" aria-checked="false" tabindex="-1" data-p="neon" aria-label="Neon night"><i data-palette="neon"></i></button><button class="sw" role="radio" aria-checked="false" tabindex="-1" data-p="berry" aria-label="Berry"><i data-palette="berry"></i></button><button class="sw" role="radio" aria-checked="false" tabindex="-1" data-p="rose" aria-label="Rose"><i data-palette="rose"></i></button><button class="sw" role="radio" aria-checked="false" tabindex="-1" data-p="graphite" aria-label="Graphite"><i data-palette="graphite"></i></button><button class="sw" role="radio" aria-checked="false" tabindex="-1" data-p="ink" aria-label="Ink and red"><i data-palette="ink"></i></button></div><div class="themes-end"><div class="modes" role="radiogroup" aria-label="Brightness"><button class="mode" role="radio" aria-checked="false" tabindex="-1" data-m="auto">Auto</button><button class="mode" role="radio" aria-checked="false" tabindex="-1" data-m="light">Light</button><button class="mode" role="radio" aria-checked="false" tabindex="-1" data-m="dark">Dark</button></div><button class="btn" data-shuffle>Surprise me</button></div></div>
+<header class="cover case-head">
+  <a class="skip" href="#main">Skip to content</a>
+  <nav class="nav wrap" aria-label="Main">
+    <a class="name" href="index.html">Yashraj Sharma</a>
+    <ul><li><a href="index.html#work">Work</a></li><li class="wide-only"><a href="index.html#skills">Skills</a></li><li class="narrow-hide"><a href="index.html#about">About</a></li><li><a href="resume.html">Résumé</a></li><li class="wide-only"><a href="#contact">Contact</a></li><li><button class="pick" popovertarget="themes" aria-label="Change colours"><i></i><span>Colours</span></button></li></ul>
+  </nav>
+  <div class="wrap">
+    <h1>A task assigned is not a task managed</h1>
+    <p class="lead">So I built DelegationPro, a web app where managers hand out work, the system follows it up, and every employee gets a scorecard. It runs on Google Sheets and Apps Script, so a small company has nothing new to install.</p>
+    <dl class="facts">
+      <div><dt>Built with</dt><dd>Google Apps Script, Google Sheets, JavaScript</dd></div>
+      <div><dt>Front end</dt><dd>3,657 lines, one page</dd></div>
+      <div><dt>Emails</dt><dd>7 alerts, plus 3 daily reports</dd></div>
+      <div><dt>Status</dt><dd>Live, sign-in required</dd></div>
+    </dl>
+    <div class="btns"><a class="btn full" href="https://alphaanalyticsolutions.github.io/delegation_site/">Open the live app</a></div>
+  </div>
+</header>
+
+<main id="main">
+  <article class="case wrap">
+    <section>
+      <h2>The problem</h2>
+      <p>Work gets handed out in emails and chats, and then nobody knows whether it is moving, stuck or finished. Managers spend their day following up by hand, and the people who deliver reliably look the same on paper as those who don’t.</p>
+    </section>
+
+    <section>
+      <h2>How a task moves through it</h2>
+      <ol class="steps">
+        <li><b>A manager delegates it</b> with a project, assignee, priority and due date. An HOD can only pick people from their own department, in the Google Form and in the web app. Urgent tasks escalate at once, high priority has 24 hours and medium has three days.</li>
+        <li><b>The employee is emailed</b> and can update or reject the task from that email. A rejection needs a four-part reason, and the manager is alerted.</li>
+        <li><b>Delays are recorded, not hidden.</b> Rescheduling or putting a task on hold needs a reason, and each postponement is counted.</li>
+        <li><b>Overdue tasks chase themselves.</b> They trigger reminders, earn red flags and escalate to the manager.</li>
+        <li><b>Finished work is confirmed by email</b> to the person who delegated it.</li>
+      </ol>
+    </section>
+
+    <section>
+      <h2>The emails it sends</h2>
+      <p>Every step sends its own HTML email, designed to read well in Gmail on a laptop or a phone. Pick one to see it as it arrives. The names and the task are sample data.</p>
+      <div class="wide inbox" id="inbox">
+        <div class="inbox-list" role="tablist" aria-label="Emails" aria-orientation="vertical">
+          <button role="tab" id="mt-assigned" aria-selected="true" aria-controls="mail-view" tabindex="0" data-to="To &lt;b&gt;Rahul Verma&lt;/b&gt;, the employee"><b>Task assigned</b><span>When a task is delegated</span></button><button role="tab" id="mt-rejected" aria-selected="false" aria-controls="mail-view" tabindex="-1" data-to="To &lt;b&gt;Priya Mehta&lt;/b&gt;, who delegated it"><b>Task rejected</b><span>When the employee turns a task down</span></button><button role="tab" id="mt-reminder" aria-selected="false" aria-controls="mail-view" tabindex="-1" data-to="To &lt;b&gt;Rahul Verma&lt;/b&gt;, the employee"><b>Due reminder</b><span>Before the due date</span></button><button role="tab" id="mt-postponed" aria-selected="false" aria-controls="mail-view" tabindex="-1" data-to="To &lt;b&gt;Priya Mehta&lt;/b&gt;, who delegated it"><b>Task postponed</b><span>When the employee sets a new date</span></button><button role="tab" id="mt-overdue" aria-selected="false" aria-controls="mail-view" tabindex="-1" data-to="To &lt;b&gt;Rahul Verma&lt;/b&gt;, copying Priya Mehta and his manager"><b>Task overdue</b><span>Once the due date has passed</span></button><button role="tab" id="mt-flag" aria-selected="false" aria-controls="mail-view" tabindex="-1" data-to="To &lt;b&gt;Priya Mehta&lt;/b&gt;, who delegated it"><b>Red flag</b><span>When a submitted update is edited, or a status changes out of turn</span></button><button role="tab" id="mt-completed" aria-selected="false" aria-controls="mail-view" tabindex="-1" data-to="To &lt;b&gt;Priya Mehta&lt;/b&gt;, who delegated it"><b>Task completed</b><span>When the employee marks it done</span></button>
+        </div>
+        <div class="inbox-pane">
+          <div class="inbox-bar">
+            <p class="inbox-to">To <b>Rahul Verma</b>, the employee</p>
+            <div class="inbox-size" role="group" aria-label="Preview width" hidden><button type="button" aria-pressed="true" data-w="">Laptop</button><button type="button" aria-pressed="false" data-w="375">Phone</button></div>
+          </div>
+          <div class="inbox-stage"><iframe id="mail-view" role="tabpanel" aria-labelledby="mt-assigned" title="Email preview" sandbox="allow-same-origin"></iframe><noscript><p class="inbox-nojs">Turn on JavaScript to see the emails.</p></noscript></div>
+        </div>
+        <template id="mail-assigned"><style>
+@media only screen and (max-width:600px) {
+  .email-shell { width:100% !important; }
+  .email-pad { padding:16px 14px !important; }
+  .email-title { font-size:23px !important; }
+  .mobile-label, .mobile-value {
+    display:block !important;
+    width:100% !important;
+    box-sizing:border-box !important;
+  }
+  .mobile-label {
+    padding-bottom:6px !important;
+    border-bottom:0 !important;
+  }
+  .mobile-value { padding-top:6px !important; }
+  .email-pad table, .email-pad tbody, .email-pad tr, .email-pad td { display:block !important; width:100% !important; box-sizing:border-box !important; }
+  .company-logo {
+    max-width:48px !important;
+    height:auto !important;
+  }
+}
+</style>
+<div style="margin:0;padding:20px 10px;background-color:#f4f7fb;font-family:Arial,Helvetica,sans-serif;color:#17365f;">
+  <div class="email-shell" style="max-width:900px;margin:0 auto;background:#ffffff;border:1px solid #e1e8f0;border-radius:12px;overflow:hidden;">
+    <div style="padding:22px 26px;border-bottom:2px solid #dbeafe;">
+      <table role="presentation" style="width:100%;border-collapse:collapse;table-layout:fixed;">
+        <tr>
+          <td style="vertical-align:middle;width:64px;padding-right:12px;">
+            <img class="company-logo" src="img/delegation/mail-logo.webp" alt="Company Logo" width="52" style="display:block;width:52px;max-width:52px;height:auto;border:0;border-radius:8px;">
+          </td>
+          <td style="vertical-align:middle;overflow-wrap:anywhere;">
+            <div style="font-size:22px;font-weight:bold;color:#102d5b;">Automation System</div>
+            <div style="font-size:13px;color:#647b9d;margin-top:5px;">Work Smarter. Together.</div>
+          </td>
+        </tr>
+      </table>
+    </div>
+    <div class="email-pad" style="padding:24px 26px;">
+      <h1 class="email-title" style="font-size:27px;line-height:1.35;color:#102d5b;margin:0 0 22px;overflow-wrap:anywhere;">
+        📋 New Task Assigned: TSK-0147
+      </h1>
+      <p style="font-size:16px;margin:0 0 12px;color:#17365f;">
+        <strong>Hello Rahul Verma,</strong>
+      </p>
+      <p style="font-size:15px;line-height:1.8;margin:0 0 24px;color:#334b6b;">
+        A new task has been assigned to you by <strong>Priya Mehta</strong>.
+        Please review the details below and keep your task status updated.
+      </p>
+      <table role="presentation" style="width:100%;table-layout:fixed;border-collapse:separate;border-spacing:0;border:1px solid #93c5fd;border-radius:9px;overflow:hidden;margin:0 0 22px;">
+        <tr>
+          <td colspan="2" style="padding:16px 18px;background:#eaf4ff;border-bottom:1px solid #bfdbfe;">
+            <span style="font-size:20px;font-weight:bold;color:#174ea6;">📄 1. Task Details</span>
+          </td>
+        </tr>
+        <tr>
+          <td class="mobile-label" style="width:32%;padding:13px 15px;background:#f5f9ff;border-bottom:1px solid #dbeafe;font-weight:bold;vertical-align:top;">🏷️ Task ID</td>
+          <td class="mobile-value" style="padding:13px 15px;border-bottom:1px solid #dbeafe;overflow-wrap:anywhere;word-break:break-word;">TSK-0147</td>
+        </tr>
+        <tr>
+          <td class="mobile-label" style="width:32%;padding:13px 15px;background:#f5f9ff;border-bottom:1px solid #dbeafe;font-weight:bold;vertical-align:top;">📝 Task</td>
+          <td class="mobile-value" style="padding:13px 15px;border-bottom:1px solid #dbeafe;white-space:normal;overflow-wrap:anywhere;word-break:break-word;">Reconcile July vendor invoices against purchase orders and list every mismatch</td>
+        </tr>
+        <tr>
+          <td class="mobile-label" style="width:32%;padding:13px 15px;background:#f5f9ff;border-bottom:1px solid #dbeafe;font-weight:bold;vertical-align:top;">📅 Plan Date</td>
+          <td class="mobile-value" style="padding:13px 15px;border-bottom:1px solid #dbeafe;overflow-wrap:anywhere;">18 Jul 2026</td>
+        </tr>
+        <tr>
+          <td class="mobile-label" style="width:32%;padding:13px 15px;background:#f5f9ff;border-bottom:1px solid #dbeafe;font-weight:bold;vertical-align:top;">❗ Priority</td>
+          <td class="mobile-value" style="padding:13px 15px;border-bottom:1px solid #dbeafe;overflow-wrap:anywhere;">
+            <span style="display:inline-block;background-color:#ffedd5;color:#c2410c;padding:6px 14px;border-radius:18px;font-weight:bold;">High</span>
+          </td>
+        </tr>
+        <tr>
+          <td class="mobile-label" style="width:32%;padding:13px 15px;background:#f5f9ff;border-bottom:1px solid #dbeafe;font-weight:bold;vertical-align:top;">💬 Delegator Remarks</td>
+          <td class="mobile-value" style="padding:13px 15px;border-bottom:1px solid #dbeafe;white-space:normal;overflow-wrap:anywhere;word-break:break-word;">Use the July purchase order export in the Finance drive. Flag anything above ₹50,000.</td>
+        </tr>
+        <tr>
+          <td class="mobile-label" style="width:32%;padding:16px 15px;background:#f5f9ff;font-weight:bold;vertical-align:top;">🔗 Update Link</td>
+          <td class="mobile-value" style="padding:16px 15px;overflow-wrap:anywhere;">
+            <a style="display:inline-block;background:#1683f8;color:#ffffff;text-decoration:none;padding:12px 17px;border-radius:7px;font-weight:bold;font-size:14px;">📝 Update Task Status ↗</a>
+            <div style="font-size:12px;color:#7184a3;margin-top:9px;">Opens your pre-filled Google Form.</div>
+          </td>
+        </tr>
+      </table>
+      <table role="presentation" style="width:100%;table-layout:fixed;border-collapse:separate;border-spacing:0;border:1px solid #9be7d0;border-radius:9px;overflow:hidden;margin:0 0 22px;">
+        <tr>
+          <td colspan="2" style="padding:16px 18px;background:#eaf8f2;border-bottom:1px solid #b7ead8;">
+            <span style="font-size:20px;font-weight:bold;color:#087653;">👥 2. Key Information</span>
+          </td>
+        </tr>
+        <tr>
+          <td class="mobile-label" style="width:32%;padding:13px 15px;background:#f1fbf6;border-bottom:1px solid #d1fae5;font-weight:bold;vertical-align:top;">🏢 Project</td>
+          <td class="mobile-value" style="padding:13px 15px;border-bottom:1px solid #d1fae5;overflow-wrap:anywhere;">Vendor payments audit</td>
+        </tr>
+        <tr>
+          <td class="mobile-label" style="width:32%;padding:13px 15px;background:#f1fbf6;border-bottom:1px solid #d1fae5;font-weight:bold;vertical-align:top;">👤 Assigned By</td>
+          <td class="mobile-value" style="padding:13px 15px;border-bottom:1px solid #d1fae5;overflow-wrap:anywhere;">Priya Mehta</td>
+        </tr>
+        <tr>
+          <td class="mobile-label" style="width:32%;padding:13px 15px;background:#f1fbf6;border-bottom:1px solid #d1fae5;font-weight:bold;vertical-align:top;">🔗 Resource Link</td>
+          <td class="mobile-value" style="padding:13px 15px;border-bottom:1px solid #d1fae5;overflow-wrap:anywhere;word-break:break-word;">
+            <a style="color:#2878e5;text-decoration:underline;overflow-wrap:anywhere;word-break:break-all;">Open Resource ↗</a>
+          </td>
+        </tr>
+        <tr>
+          <td class="mobile-label" style="width:32%;padding:13px 15px;background:#f1fbf6;font-weight:bold;vertical-align:top;">📞 Contact Delegator</td>
+          <td class="mobile-value" style="padding:13px 15px;overflow-wrap:anywhere;">
+            <div style="padding:15px;background:#f0faf5;border:1px solid #c8eee0;border-radius:8px;">
+              <div style="font-size:14px;font-weight:bold;color:#087653;">✉️ Delegator Gmail</div>
+              <div style="margin:6px 0 15px;overflow-wrap:anywhere;word-break:break-word;">
+                <a style="color:#174ea6;text-decoration:none;overflow-wrap:anywhere;">priya.mehta@example.com</a>
+              </div>
+              <div style="font-size:14px;font-weight:bold;color:#087653;">📱 Delegator Mobile No.</div>
+              <div style="margin-top:6px;overflow-wrap:anywhere;">
+                <a style="color:#16634d;text-decoration:none;">+91 98765 43210</a>
+              </div>
+              <div style="font-size:12px;line-height:1.7;color:#647b76;margin-top:13px;">
+                For any queries or clarification, contact your delegator directly.
+              </div>
+            </div>
+          </td>
+        </tr>
+      </table>
+      <div style="padding:15px 17px;background:#eef2ff;border:1px solid #dbe4ff;border-radius:8px;color:#334c8c;font-size:13px;line-height:1.8;margin-bottom:24px;">
+        <strong>ℹ️ Task Update Reminder</strong><br>
+        Use the update button above to report your completion status. If the task is not completed, provide your remarks and next plan date through the form.
+      </div>
+<div style="padding:20px 18px;background:#fff7f7;border:1px solid #fecaca;border-radius:9px;margin-bottom:24px;">
+  <div style="font-size:17px;font-weight:bold;color:#991b1b;margin-bottom:8px;">
+    ⚠️ Unable to Accept This Task?
+  </div>
+  <p style="font-size:14px;line-height:1.8;color:#7f1d1d;margin:0 0 16px;">
+    If you are unable to accept this assignment, use the button below
+    to submit your rejection reason through the official Google Form.
+    Your response will be recorded for review by the delegator.
+  </p>
+  <div style="text-align:center;padding:5px 0 10px;">
+    <a
+       style="display:inline-block;background:#dc2626;color:#ffffff;
+       text-decoration:none;padding:13px 24px;border-radius:7px;
+       font-weight:bold;font-size:14px;">
+      ✕ Reject Task ↗
+    </a>
+  </div>
+  <div style="font-size:12px;line-height:1.6;color:#991b1b;text-align:center;">
+    Please provide a valid reason before submitting your rejection.
+  </div>
+</div>
+      <div style="border-top:1px solid #dbeafe;padding-top:20px;">
+        <p style="margin:0 0 6px;font-size:13px;">Best regards,</p>
+        <div style="font-size:17px;font-weight:bold;color:#102d5b;">Automation System</div>
+        <div style="font-size:13px;color:#647b9d;margin-top:5px;">Work Smarter. Together.</div>
+        <div style="margin-top:20px;font-size:12px;font-weight:bold;letter-spacing:.3px;color:#53729c;">
+          ⚙️ AUTOMATE &nbsp; | &nbsp; 🚀 SIMPLIFY &nbsp; | &nbsp; 📊 GROW
+        </div>
+      </div>
+    </div>
+  </div>
+</div></template><template id="mail-rejected"><div style="margin:0;padding:24px;background:#f3f5f9;font-family:Arial,Helvetica,sans-serif;color:#263244;">
+  <div style="max-width:680px;margin:0 auto;background:#ffffff;border:1px solid #e1e6ef;border-radius:12px;overflow:hidden;">
+    <div style="background:#172554;padding:25px 28px;color:#ffffff;">
+      <p style="margin:0 0 8px;font-size:11px;letter-spacing:1.5px;color:#bfdbfe;font-weight:bold;">ALPHAANALYTICS SOLUTIONS</p>
+      <h1 style="margin:0;font-size:24px;line-height:1.4;">⛔ Task Assignment Rejected</h1>
+      <p style="margin:10px 0 0;color:#dbeafe;font-size:14px;line-height:1.6;">An employee has submitted a rejection for an assigned task. Please review the details below and decide the next steps.</p>
+    </div>
+    <div style="padding:26px 28px;">
+      <p style="margin:0 0 18px;font-size:15px;line-height:1.7;">Hello,</p>
+      <p style="margin:0 0 22px;font-size:14px;line-height:1.8;color:#475569;">This notification confirms that the employee listed below has rejected a task assignment. The reason, additional explanation, and requested support are included for your review.</p>
+      <div style="background:#fff1f2;border:1px solid #fecdd3;border-radius:8px;padding:15px 17px;margin-bottom:24px;">
+        <p style="margin:0 0 5px;font-size:11px;font-weight:bold;letter-spacing:1px;color:#9f1239;">REJECTION STATUS</p>
+        <p style="margin:0;font-size:16px;font-weight:bold;color:#be123c;">Task rejected by employee</p>
+        <p style="margin:7px 0 0;font-size:12px;color:#881337;">Task ID: TSK-0147</p>
+      </div>
+      <h2 style="margin:0 0 13px;font-size:17px;color:#172554;">1. Task &amp; Employee Details</h2>
+      <table style="width:100%;border-collapse:collapse;font-size:13px;margin-bottom:25px;">
+        <tr><td style="width:36%;padding:11px;background:#f8fafc;border:1px solid #e2e8f0;font-weight:bold;">Task</td><td style="padding:11px;border:1px solid #e2e8f0;">Reconcile July vendor invoices against purchase orders and list every mismatch</td></tr>
+        <tr><td style="padding:11px;background:#f8fafc;border:1px solid #e2e8f0;font-weight:bold;">Delegated By</td><td style="padding:11px;border:1px solid #e2e8f0;">Priya Mehta</td></tr>
+        <tr><td style="padding:11px;background:#f8fafc;border:1px solid #e2e8f0;font-weight:bold;">Employee Name</td><td style="padding:11px;border:1px solid #e2e8f0;">Rahul Verma</td></tr>
+        <tr><td style="padding:11px;background:#f8fafc;border:1px solid #e2e8f0;font-weight:bold;">Employee Email</td><td style="padding:11px;border:1px solid #e2e8f0;">rahul.verma@example.com</td></tr>
+        <tr><td style="padding:11px;background:#f8fafc;border:1px solid #e2e8f0;font-weight:bold;">Delegator Email</td><td style="padding:11px;border:1px solid #e2e8f0;">priya.mehta@example.com</td></tr>
+      </table>
+      <h2 style="margin:0 0 13px;font-size:17px;color:#172554;">2. Employee's Rejection Response</h2>
+      <div style="border:1px solid #e2e8f0;border-radius:8px;margin-bottom:13px;overflow:hidden;">
+        <div style="background:#f8fafc;padding:11px 14px;font-size:13px;font-weight:bold;color:#334155;">Reason for Rejecting the Task</div>
+        <div style="padding:14px;font-size:14px;line-height:1.8;color:#475569;">Missing access or resources</div>
+      </div>
+      <div style="border:1px solid #e2e8f0;border-radius:8px;margin-bottom:13px;overflow:hidden;">
+        <div style="background:#f8fafc;padding:11px 14px;font-size:13px;font-weight:bold;color:#334155;">Can the Employee Accept It If the Issue Is Resolved?</div>
+        <div style="padding:14px;font-size:14px;line-height:1.8;color:#475569;">Yes</div>
+      </div>
+      <div style="border:1px solid #e2e8f0;border-radius:8px;margin-bottom:13px;overflow:hidden;">
+        <div style="background:#f8fafc;padding:11px 14px;font-size:13px;font-weight:bold;color:#334155;">Additional Explanation</div>
+        <div style="padding:14px;font-size:14px;line-height:1.8;color:#475569;">The July purchase order export is in the Finance drive, and my account can’t open it.</div>
+      </div>
+      <div style="border:1px solid #e2e8f0;border-radius:8px;margin-bottom:25px;overflow:hidden;">
+        <div style="background:#f8fafc;padding:11px 14px;font-size:13px;font-weight:bold;color:#334155;">Support Requested by Employee</div>
+        <div style="padding:14px;font-size:14px;line-height:1.8;color:#475569;">Read access to the Finance drive, or the export sent to me directly.</div>
+      </div>
+      <h2 style="margin:0 0 12px;font-size:17px;color:#172554;">3. Recommended Next Steps</h2>
+      <ul style="padding-left:21px;margin:0 0 22px;font-size:13px;line-height:1.9;color:#475569;">
+        <li>Review the employee's reason and explanation.</li>
+        <li>Discuss whether the reported issue can be resolved.</li>
+        <li>Clarify the task requirements or provide the requested support, if appropriate.</li>
+        <li>Decide whether to reassign, revise, or retain the task assignment.</li>
+      </ul>
+      <div style="background:#eff6ff;border-left:4px solid #2563eb;padding:14px 16px;margin-bottom:24px;">
+        <p style="margin:0;font-size:13px;line-height:1.8;color:#1e3a8a;"><strong>Action required:</strong> Please review this rejection and determine the appropriate action. This email is a notification; it does not automatically cancel or reassign the task.</p>
+      </div>
+      <p style="margin:0;font-size:14px;line-height:1.8;color:#475569;">Regards,<br><strong style="color:#172554;">AlphaAnalytics Solutions</strong><br><span style="font-size:12px;color:#64748b;">Data Driven Solutions | Task Delegation System</span></p>
+    </div>
+    <div style="background:#f8fafc;border-top:1px solid #e2e8f0;padding:14px 25px;text-align:center;">
+      <p style="margin:0;font-size:11px;line-height:1.7;color:#94a3b8;">Automated notification generated by the AlphaAnalytics Solutions task delegation system.</p>
+    </div>
+  </div>
+</div></template><template id="mail-reminder"><div style="font-family:Arial,Helvetica,sans-serif;background:#f4f7fb;padding:24px;color:#17365f;">
+<div style="max-width:680px;margin:auto;background:#fff;border:1px solid #e1e8f0;border-radius:12px;overflow:hidden;">
+<div style="background:#eff6ff;border-bottom:3px solid #3b82f6;padding:24px;">
+<div style="font-size:13px;color:#1d4ed8;font-weight:bold;letter-spacing:1px;">TASK MANAGEMENT • REMINDER</div>
+<h2 style="margin:10px 0 0;font-size:25px;color:#1e40af;">⏰ Task Due Tomorrow</h2>
+<p style="margin:8px 0 0;font-size:14px;color:#475569;">A friendly reminder to keep your task on schedule.</p>
+</div>
+<div style="padding:26px;">
+<p style="font-size:15px;">Hi <strong>Rahul Verma</strong>,</p>
+<p style="font-size:14px;line-height:1.8;color:#475569;">This is a reminder that your assigned task is due <strong>Tomorrow</strong>. Please review the details and take the necessary action.</p>
+<div style="border:1px solid #bfdbfe;border-radius:9px;overflow:hidden;margin:22px 0;">
+<div style="padding:14px 16px;background:#eff6ff;font-weight:bold;color:#1d4ed8;">📋 Your Task Summary</div>
+<table style="width:100%;border-collapse:collapse;font-size:14px;">
+<tr><td style="padding:12px;background:#f8fbff;border-bottom:1px solid #dbeafe;width:38%;font-weight:bold;">Task ID</td><td style="padding:12px;border-bottom:1px solid #dbeafe;">TSK-0147</td></tr>
+<tr><td style="padding:12px;background:#f8fbff;border-bottom:1px solid #dbeafe;font-weight:bold;">Task</td><td style="padding:12px;border-bottom:1px solid #dbeafe;">Reconcile July vendor invoices against purchase orders and list every mismatch</td></tr>
+<tr><td style="padding:12px;background:#f8fbff;border-bottom:1px solid #dbeafe;font-weight:bold;">Plan Date</td><td style="padding:12px;border-bottom:1px solid #dbeafe;">18 Jul 2026</td></tr>
+<tr><td style="padding:12px;background:#f8fbff;border-bottom:1px solid #dbeafe;font-weight:bold;">Priority</td><td style="padding:12px;border-bottom:1px solid #dbeafe;"><span style="display:inline-block;background:#dbeafe;color:#1e40af;padding:5px 11px;border-radius:14px;font-weight:bold;">High</span></td></tr>
+<tr><td style="padding:12px;background:#f8fbff;font-weight:bold;">Assigned By</td><td style="padding:12px;">Priya Mehta</td></tr>
+</table></div>
+<div style="background:#eff6ff;border-left:4px solid #3b82f6;border-radius:5px;padding:15px;margin:20px 0;font-size:14px;line-height:1.8;color:#1e40af;"><strong>✅ Action Required</strong><br>Please complete the task by the due date. If it cannot be completed on time, submit a status update with your remarks and revised plan date.</div>
+<p style="font-size:14px;line-height:1.7;color:#475569;">Please use the task update link provided in your original assignment email to report your progress.</p>
+<div style="border-top:1px solid #e2e8f0;padding-top:18px;margin-top:24px;font-size:13px;color:#64748b;">Regards,<br><strong style="color:#17365f;font-size:15px;">AlphaAnalytics Solutions</strong><br>Work Smarter. Together.</div>
+</div>
+<div style="background:#f8fafc;text-align:center;padding:13px;font-size:11px;color:#94a3b8;">Automated Task Management Notification</div>
+</div></div></template><template id="mail-postponed"><div style="font-family:Arial,Helvetica,sans-serif;background:#f4f7fb;padding:24px;color:#17365f;">
+<div style="max-width:680px;margin:auto;background:#fff;border:1px solid #e1e8f0;border-radius:12px;overflow:hidden;">
+<div style="background:#fff7ed;border-bottom:3px solid #fb923c;padding:24px;">
+<div style="font-size:13px;color:#9a3412;font-weight:bold;letter-spacing:1px;">TASK TIMELINE UPDATE</div>
+<h2 style="margin:10px 0 0;font-size:25px;color:#9a3412;">⏳ Task Postponed</h2>
+<p style="margin:8px 0 0;color:#7c4a24;font-size:14px;">A revised completion date has been submitted.</p>
+</div>
+<div style="padding:26px;">
+<p style="font-size:15px;">Hello <strong>Priya Mehta</strong>,</p>
+<p style="font-size:14px;line-height:1.8;color:#475569;"><strong>Rahul Verma</strong> has rescheduled the following task. Please review the revised timeline.</p>
+<div style="border:1px solid #fed7aa;border-radius:9px;overflow:hidden;margin:22px 0;">
+<div style="padding:14px 16px;background:#fff7ed;font-weight:bold;color:#9a3412;">📋 Task Details</div>
+<table style="width:100%;border-collapse:collapse;font-size:14px;">
+<tr><td style="padding:12px;background:#fffbf5;border-bottom:1px solid #ffedd5;width:38%;font-weight:bold;">Task ID</td><td style="padding:12px;border-bottom:1px solid #ffedd5;">TSK-0147</td></tr>
+<tr><td style="padding:12px;background:#fffbf5;border-bottom:1px solid #ffedd5;font-weight:bold;">Task</td><td style="padding:12px;border-bottom:1px solid #ffedd5;">Reconcile July vendor invoices against purchase orders and list every mismatch</td></tr>
+<tr><td style="padding:12px;background:#fffbf5;border-bottom:1px solid #ffedd5;font-weight:bold;">Previous Plan Date</td><td style="padding:12px;border-bottom:1px solid #ffedd5;">18 Jul 2026</td></tr>
+<tr><td style="padding:12px;background:#fffbf5;font-weight:bold;">Revised Plan Date</td><td style="padding:12px;color:#c2410c;font-weight:bold;">22 Jul 2026</td></tr>
+</table></div>
+<div style="padding:16px;background:#f8fafc;border-radius:8px;margin-bottom:20px;">
+<div style="font-size:13px;font-weight:bold;color:#475569;margin-bottom:8px;">💬 EMPLOYEE REMARKS</div>
+<div style="font-size:14px;line-height:1.7;color:#334155;">Two vendor statements are still missing. Both vendors have promised them by Monday.</div>
+</div>
+<p style="font-size:14px;line-height:1.7;color:#475569;">Please take note of the revised schedule and follow up if necessary.</p>
+<div style="border-top:1px solid #e2e8f0;padding-top:18px;margin-top:24px;font-size:13px;color:#64748b;">Regards,<br><strong style="color:#17365f;font-size:15px;">AlphaAnalytics Solutions</strong><br>Work Smarter. Together.</div>
+</div>
+<div style="background:#f8fafc;text-align:center;padding:13px;font-size:11px;color:#94a3b8;">Automated Task Management Notification</div>
+</div></div></template><template id="mail-overdue"><div style="font-family:Arial,Helvetica,sans-serif;background:#f4f7fb;padding:24px;color:#17365f;">
+<div style="max-width:680px;margin:auto;background:#fff;border:1px solid #e1e8f0;border-radius:12px;overflow:hidden;">
+<div style="background:#fef2f2;border-bottom:3px solid #dc2626;padding:24px;">
+<div style="font-size:13px;color:#b91c1c;font-weight:bold;letter-spacing:1px;">ATTENTION REQUIRED • OVERDUE TASK</div>
+<h2 style="margin:10px 0 0;font-size:25px;color:#991b1b;">🚨 Task Overdue</h2>
+<p style="margin:12px 0 0;"><span style="display:inline-block;background:#fee2e2;color:#991b1b;padding:8px 13px;border-radius:20px;font-size:14px;font-weight:bold;">2 Day(s) Overdue</span></p>
+</div>
+<div style="padding:26px;">
+<p style="font-size:15px;">Hi <strong>Rahul Verma</strong>,</p>
+<p style="font-size:14px;line-height:1.8;color:#475569;">Your assigned task has passed its planned date and remains overdue. Your delegator and manager have been copied to this notification.</p>
+<div style="border:1px solid #fecaca;border-radius:9px;overflow:hidden;margin:22px 0;">
+<div style="padding:14px 16px;background:#fef2f2;font-weight:bold;color:#991b1b;">📋 Overdue Task Details</div>
+<table style="width:100%;border-collapse:collapse;font-size:14px;">
+<tr><td style="padding:12px;background:#fffafa;border-bottom:1px solid #fee2e2;width:38%;font-weight:bold;">Task ID</td><td style="padding:12px;border-bottom:1px solid #fee2e2;">TSK-0147</td></tr>
+<tr><td style="padding:12px;background:#fffafa;border-bottom:1px solid #fee2e2;font-weight:bold;">Task</td><td style="padding:12px;border-bottom:1px solid #fee2e2;">Reconcile July vendor invoices against purchase orders and list every mismatch</td></tr>
+<tr><td style="padding:12px;background:#fffafa;border-bottom:1px solid #fee2e2;font-weight:bold;">Plan Date</td><td style="padding:12px;border-bottom:1px solid #fee2e2;">18 Jul 2026</td></tr>
+<tr><td style="padding:12px;background:#fffafa;border-bottom:1px solid #fee2e2;font-weight:bold;">Current Status</td><td style="padding:12px;border-bottom:1px solid #fee2e2;">Pending</td></tr>
+<tr><td style="padding:12px;background:#fffafa;font-weight:bold;">Priority</td><td style="padding:12px;">High</td></tr>
+</table></div>
+<div style="background:#fff7ed;border-left:4px solid #f97316;padding:15px;border-radius:5px;margin:20px 0;color:#9a3412;font-size:14px;line-height:1.8;"><strong>⚠️ Immediate Action Required</strong><br>Update your task status as soon as possible. If the task remains incomplete, provide a clear explanation and a realistic next plan date.</div>
+<p style="font-size:14px;line-height:1.7;color:#475569;">Use the update link in your original assignment email to submit your status update.</p>
+<div style="border-top:1px solid #e2e8f0;padding-top:18px;margin-top:24px;font-size:13px;color:#64748b;">Regards,<br><strong style="color:#17365f;font-size:15px;">AlphaAnalytics Solutions</strong><br>Task Monitoring System</div>
+</div>
+<div style="background:#f8fafc;text-align:center;padding:13px;font-size:11px;color:#94a3b8;">Automated Overdue Escalation • Please do not ignore this notification</div>
+</div></div></template><template id="mail-flag"><div style="font-family:Arial,Helvetica,sans-serif;background:#f4f7fb;padding:24px;color:#17365f;">
+  <div style="max-width:680px;margin:auto;background:#ffffff;border:1px solid #e1e8f0;border-radius:12px;overflow:hidden;">
+    <div style="background:#fff7ed;border-bottom:4px solid #ea580c;padding:24px;">
+      <div style="font-size:12px;color:#c2410c;font-weight:bold;letter-spacing:1.2px;">
+        ATTENTION REQUIRED • RED FLAG ALERT
+      </div>
+      <h2 style="margin:10px 0 0;font-size:25px;color:#9a3412;">
+        🚩 Task Update Flagged
+      </h2>
+      <p style="margin:12px 0 0;font-size:14px;line-height:1.7;color:#7c2d12;">
+        An employee task update has triggered a red flag and requires your review.
+      </p>
+      <span style="display:inline-block;margin-top:10px;background:#ffedd5;color:#9a3412;padding:8px 13px;border-radius:20px;font-size:13px;font-weight:bold;">
+        ACTION REQUIRED
+      </span>
+    </div>
+    <div style="padding:26px;">
+      <p style="font-size:15px;">Hi <strong>Priya Mehta</strong>,</p>
+      <p style="font-size:14px;line-height:1.8;color:#475569;">
+        The task listed below has been flagged by the task monitoring system.
+        Please review the employee's update and determine whether follow-up
+        or corrective action is required.
+      </p>
+      <div style="border:1px solid #fed7aa;border-radius:9px;overflow:hidden;margin:22px 0;">
+        <div style="padding:14px 16px;background:#fff7ed;font-weight:bold;color:#9a3412;">
+          📋 Flagged Task Details
+        </div>
+        <table style="width:100%;border-collapse:collapse;font-size:14px;">
+          <tr>
+            <td style="padding:12px;background:#fffbf5;border-bottom:1px solid #ffedd5;width:38%;font-weight:bold;">Task ID</td>
+            <td style="padding:12px;border-bottom:1px solid #ffedd5;">TSK-0147</td>
+          </tr>
+          <tr>
+            <td style="padding:12px;background:#fffbf5;border-bottom:1px solid #ffedd5;font-weight:bold;">Task</td>
+            <td style="padding:12px;border-bottom:1px solid #ffedd5;">Reconcile July vendor invoices against purchase orders and list every mismatch</td>
+          </tr>
+          <tr>
+            <td style="padding:12px;background:#fffbf5;border-bottom:1px solid #ffedd5;font-weight:bold;">Delegated By</td>
+            <td style="padding:12px;border-bottom:1px solid #ffedd5;">Priya Mehta</td>
+          </tr>
+          <tr>
+            <td style="padding:12px;background:#fffbf5;border-bottom:1px solid #ffedd5;font-weight:bold;">Delegated To</td>
+            <td style="padding:12px;border-bottom:1px solid #ffedd5;">Rahul Verma</td>
+          </tr>
+          <tr>
+            <td style="padding:12px;background:#fffbf5;border-bottom:1px solid #ffedd5;font-weight:bold;">Current Status</td>
+            <td style="padding:12px;border-bottom:1px solid #ffedd5;">Completed</td>
+          </tr>
+          <tr>
+            <td style="padding:12px;background:#fffbf5;border-bottom:1px solid #ffedd5;font-weight:bold;">Flag Reason</td>
+            <td style="padding:12px;border-bottom:1px solid #ffedd5;color:#c2410c;font-weight:bold;">Form response edited after it was submitted</td>
+          </tr>
+          <tr>
+            <td style="padding:12px;background:#fffbf5;font-weight:bold;">Employee Remarks</td>
+            <td style="padding:12px;">Corrected the mismatch count after a second check.</td>
+          </tr>
+        </table>
+      </div>
+      <div style="background:#fef2f2;border-left:4px solid #dc2626;padding:15px;border-radius:5px;margin:20px 0;color:#991b1b;font-size:14px;line-height:1.8;">
+        <strong>⚠️ Recommended Action</strong><br>
+        Review the flagged update, verify the task's current status, and contact
+        the assigned employee if clarification or corrective action is needed.
+        Record any follow-up through your existing task management process.
+      </div>
+      <p style="font-size:14px;line-height:1.7;color:#475569;">
+        This alert identifies a flagged task update; it does not automatically
+        establish that misconduct or a policy violation has occurred.
+      </p>
+      <div style="border-top:1px solid #e2e8f0;padding-top:18px;margin-top:24px;font-size:13px;color:#64748b;">
+        Regards,<br>
+        <strong style="color:#17365f;font-size:15px;">AlphaAnalytics Solutions</strong><br>
+        Task Monitoring System
+      </div>
+    </div>
+    <div style="background:#f8fafc;text-align:center;padding:13px;font-size:11px;color:#94a3b8;">
+      Automated Red Flag Notification • Please review this alert
+    </div>
+  </div>
+</div></template><template id="mail-completed"><div style="font-family:Arial,Helvetica,sans-serif;background:#f4f6f8;padding:25px;">
+  <div style="max-width:650px;margin:auto;background:#ffffff;
+              border-radius:10px;overflow:hidden;
+              box-shadow:0 2px 8px rgba(0,0,0,0.08);">
+    <div style="background:#16a34a;color:#ffffff;padding:22px 28px;">
+      <h2 style="margin:0;font-size:22px;">
+        Task Completed by Employee
+      </h2>
+      <p style="margin:8px 0 0;font-size:14px;">
+        The delegated task has been completed.
+      </p>
+    </div>
+    <div style="padding:28px;">
+      <p style="font-size:15px;color:#333;margin-top:0;">
+        Dear <strong>Priya Mehta</strong>,
+      </p>
+      <p style="font-size:14px;color:#555;line-height:1.6;">
+        The employee has completed the delegated task. Please find the
+        completion details below.
+      </p>
+      <table style="width:100%;border-collapse:collapse;
+                    margin:20px 0;font-size:14px;">
+        <tr>
+          <td style="padding:12px;background:#f7f9fc;
+                     border:1px solid #e5e7eb;width:40%;
+                     font-weight:bold;color:#555;">
+            Unique No.
+          </td>
+          <td style="padding:12px;border:1px solid #e5e7eb;">
+            TSK-0147
+          </td>
+        </tr>
+        <tr>
+          <td style="padding:12px;background:#f7f9fc;
+                     border:1px solid #e5e7eb;
+                     font-weight:bold;color:#555;">
+            Delegated To
+          </td>
+          <td style="padding:12px;border:1px solid #e5e7eb;">
+            Rahul Verma
+          </td>
+        </tr>
+        <tr>
+          <td style="padding:12px;background:#f7f9fc;
+                     border:1px solid #e5e7eb;
+                     font-weight:bold;color:#555;">
+            Task
+          </td>
+          <td style="padding:12px;border:1px solid #e5e7eb;
+                     font-weight:bold;color:#222;">
+            Reconcile July vendor invoices against purchase orders and list every mismatch
+          </td>
+        </tr>
+        <tr>
+          <td style="padding:12px;background:#f7f9fc;
+                     border:1px solid #e5e7eb;
+                     font-weight:bold;color:#555;">
+            Status
+          </td>
+          <td style="padding:12px;border:1px solid #e5e7eb;">
+            <span style="background:#dcfce7;color:#166534;
+                         padding:6px 12px;border-radius:15px;
+                         font-weight:bold;">
+              Completed
+            </span>
+          </td>
+        </tr>
+        <tr>
+          <td style="padding:12px;background:#f7f9fc;
+                     border:1px solid #e5e7eb;
+                     font-weight:bold;color:#555;">
+            Employee Remarks
+          </td>
+          <td style="padding:12px;border:1px solid #e5e7eb;
+                     line-height:1.5;">
+            Done. 14 mismatches are listed in the sheet, 3 of them above ₹50,000.
+          </td>
+        </tr>
+      </table>
+      <div style="background:#f0fdf4;
+                  border-left:4px solid #16a34a;
+                  padding:15px;margin:25px 0;">
+        <p style="margin:0;font-size:14px;color:#166534;
+                  line-height:1.6;">
+          The above task has been marked as
+          <strong>Completed</strong> by the employee.
+        </p>
+      </div>
+      <p style="font-size:14px;color:#555;margin-top:25px;">
+        Thanks,<br>
+        <strong>AlphaAnalytics Solutions</strong>
+      </p>
+    </div>
+    <div style="background:#f7f8fa;padding:15px;
+                text-align:center;color:#999;font-size:11px;">
+      This is an automated notification from MIS Work India Pvt Ltd.
+    </div>
+  </div>
+</div></template>
+      </div>
+    </section>
+
+    <section>
+      <h2>A daily report for every level</h2>
+      <p>On top of the alerts, three summaries go out every day. Each person sees only what they are responsible for.</p>
+      <dl class="trio wide">
+        <div><dt>Every employee</dt><dd>A reminder of their own pending tasks.</dd></div>
+        <div><dt>Each head of department</dt><dd>A report on their department’s tasks.</dd></div>
+        <div><dt>The CEO or admin</dt><dd>One report that combines every department.</dd></div>
+      </dl>
+    </section>
+
+    <section>
+      <h2>Try the scorecard</h2>
+      <p>Every employee gets a score from 0 to 100, recalculated as tasks close. Move the sliders to see how it responds.</p>
+      <div class="wide calc" id="calc">
+        <div class="calc-in">
+          <label for="c-on">Tasks finished on time<output for="c-on" data-o="on">80%</output></label>
+          <input type="range" id="c-on" min="0" max="100" step="5" value="80">
+          <label for="c-done">Tasks completed<output for="c-done" data-o="done">75%</output></label>
+          <input type="range" id="c-done" min="0" max="100" step="5" value="75">
+          <label for="c-flag">Red flags<output for="c-flag" data-o="flag">1</output></label>
+          <input type="range" id="c-flag" min="0" max="8" step="1" value="1">
+        </div>
+        <div class="calc-out" aria-live="polite">
+          <p class="calc-score"><b data-o="score">73</b><span>out of 100</span></p>
+          <p class="calc-band" data-o="band">Target met</p>
+          <div class="calc-scale" aria-hidden="true"><span>Critical risk</span><span>Needs review</span><span>Target met</span><span>Top performer</span><i data-o="mark" style="left:73%"></i></div>
+          <p class="calc-f">Score = 0.6 × on-time % + 0.4 × completion % − 5 per red flag, kept between 0 and 100.</p>
+        </div>
+      </div>
+      <p>A score of 80 or more marks a top performer, 60 to 79 meets the target, 40 to 59 needs review, and anything lower is a critical risk.</p>
+    </section>
+
+    <section>
+      <h2>Built so the numbers can be trusted</h2>
+      <ul class="dots">
+        <li>Overdue is worked out from the dates in India time, never typed in by hand. A status typed as “overdue” is ignored.</li>
+        <li>A completion without a verified date never counts as on time.</li>
+        <li>Editing a submitted form or changing a status out of turn raises a red flag.</li>
+        <li>Every email is logged with a de-duplication key, so the same reminder isn’t sent twice.</li>
+        <li>Every change carries a request ID and is confirmed by reading the sheet back.</li>
+        <li>An HOD sees and assigns work only in their own department. The Apps Script checks the same rule on the server, so it can’t be bypassed from the browser.</li>
+        <li>PINs are salted and hashed, and new accounts need an admin’s approval.</li>
+      </ul>
+    </section>
+
+    <section>
+      <h2>What it looks like</h2>
+      <figure class="wide nb" style="max-width:860px;margin-top:0">
+        <img src="img/delegation/signin.webp" width="976" height="656" loading="lazy" alt="DelegationPro sign-in screen: a gradient panel listing role-based access, automated scorecards, real-time escalations and hashed PIN storage, next to a form for employee name and security PIN">
+        <figcaption class="cap">The sign-in screen. Everything else sits behind it, with each person’s view set by their role.</figcaption>
+      </figure>
+      <dl class="screens wide">
+        <div><dt>Dashboard</dt><dd>Open, completed and overdue tasks, on-time rate against an 80% target, and five charts by department and priority.</dd></div>
+        <div><dt>All tasks</dt><dd>Every task with filters for department, status and priority, overdue first.</dd></div>
+        <div><dt>Delegate task</dt><dd>The form that creates a task and dispatches the email.</dd></div>
+        <div><dt>Employee scorecards</dt><dd>Assigned, completed, overdue, on-time %, average days to close, postponements and score.</dd></div>
+        <div><dt>Overdues and red flags</dt><dd>How long each task has been late, and every escalation email sent.</dd></div>
+        <div><dt>Rejected tasks</dt><dd>Each rejection with its reason, and options to reassign, replace or dismiss it.</dd></div>
+        <div><dt>Email audit</dt><dd>Every email sent, skipped or failed.</dd></div>
+        <div><dt>Profile</dt><dd>My own tasks, the ones I delegated, and my score.</dd></div>
+      </dl>
+    </section>
+
+    <section>
+      <h2>How I built it</h2>
+      <ol class="steps">
+        <li><b>Google Sheets is the database:</b> tasks, employees, accounts, task history, and logs of every email and escalation.</li>
+        <li><b>Apps Script is the back end.</b> One web app reads and writes the sheet, sends the HTML emails, and runs the timed reminders and daily reports.</li>
+        <li><b>The front end is a single page</b> in HTML, Tailwind CSS and JavaScript with Chart.js, hosted on GitHub Pages.</li>
+        <li><b>Google Forms and Looker Studio</b> handle status updates and the management dashboard.</li>
+      </ol>
+    </section>
+
+    <section>
+      <h2>What I’d change next</h2>
+      <p>A score built on one or two tasks swings too far. With a single completed task, one late delivery moves the score by 60 points. I’d show a score only after about ten tasks, or blend new scores toward the team average until then, so a good employee isn’t flagged for one bad week.</p>
+    </section>
+  </article>
+
+  <nav class="wrap next" aria-label="More projects" style="padding-bottom:var(--gap)">
+    <a href="attrition.html">Why are employees leaving?</a>
+    <a href="quickbite.html">Is QuickBite really recovering?</a>
+  </nav>
+</main>
+
+<footer class="cover back" id="contact">
+  <div class="wrap">
+    <h2>Hiring a data analyst?</h2>
+    <p class="lead">Send me the role, or a dataset you’d like a second look at. I reply within 24 hours.</p>
+    <a class="mail" href="mailto:yashrajsh1234@gmail.com">yashrajsh1234@gmail.com</a>
+    <div class="btns">
+      <button class="btn full" data-copy="yashrajsh1234@gmail.com">Copy email</button>
+      <a class="btn" href="https://linkedin.com/in/yashraj-sharma-4a87ab348">LinkedIn</a>
+      <a class="btn" href="https://github.com/yashraj-DS">GitHub</a>
+      <a class="btn" href="resume.html">Résumé</a>
+    </div>
+    <div class="foot"><span>Yashraj Sharma, New Delhi</span><button popovertarget="themes">Change colours or dark mode</button></div>
+  </div>
+</footer>
+<script src="site.js"></script>
+</body>
+</html>

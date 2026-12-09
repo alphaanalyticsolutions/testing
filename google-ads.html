@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Did this ad campaign peak in November? Yashraj Sharma</title>
+<meta name="description" content="Cleaning and analysing 2,600 Google Ads records in pandas, and the date mistake that invented a seasonal peak.">
+<meta property="og:title" content="Did this ad campaign peak in November? Yashraj Sharma">
+<meta property="og:description" content="Cleaning and analysing 2,600 Google Ads records in pandas, and the date mistake that invented a seasonal peak.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="img/share.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#047258">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23037434'/%3E%3Cpath d='M8 17l6 6L25 9' fill='none' stroke='%23fff' stroke-width='4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<link rel="preload" href="fonts/AnekLatin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+<script>(function(d){d.classList.add('js');try{var t=localStorage.getItem('ys-theme'),p=localStorage.getItem('ys-palette');if(t&&t!=='auto')d.dataset.theme=t;if(p&&p!=='tea')d.dataset.palette=p}catch(e){}})(document.documentElement)</script>
+</head>
+<body>
+<div class="themes" id="themes" popover aria-labelledby="themes-h"><div class="themes-top"><p id="themes-h">Colours</p><p class="sw-name" aria-hidden="true">Tea garden</p><button class="themes-x" popovertarget="themes" popovertargetaction="hide" aria-label="Close"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div><div class="sws" role="radiogroup" aria-labelledby="themes-h"><button class="sw" role="radio" aria-checked="false" tabindex="-1" data-p="tea" aria-label="Tea garden"><i data-palette="tea"></i></button><button class="sw" role="radio" aria-checked="false" tabindex="-1" data-p="ledger" aria-label="Ledger red"><i data-palette="ledger"></i></button><button class="sw" role="radio" aria-checked="false" tabindex="-1" data-p="ember" aria-label="Ember"><i data-palette="ember"></i></button><button class="sw" role="radio" aria-checked="false" tabindex="-1" data-p="sunset" aria-label="Sunset"><i data-palette="sunset"></i></button><button class="sw" role="radio" aria-checked="false" tabindex="-1" data-p="saffron" aria-label="Saffron"><i data-palette="saffron"></i></button><button class="sw" role="radio" aria-checked="false" tabindex="-1" data-p="chai" aria-label="Chai"><i data-palette="chai"></i></button><button class="sw" role="radio" aria-checked="false" tabindex="-1" data-p="mehendi" aria-label="Mehendi"><i data-palette="mehendi"></i></button><button class="sw" role="radio" aria-checked="false" tabindex="-1" data-p="forest" aria-label="Forest"><i data-palette="forest"></i></button><button class="sw" role="radio" aria-checked="false" tabindex="-1" data-p="emerald" aria-label="Emerald"><i data-palette="emerald"></i></button><button class="sw" role="radio" aria-checked="false" tabindex="-1" data-p="lagoon" aria-label="Lagoon"><i data-palette="lagoon"></i></button><button class="sw" role="radio" aria-checked="false" tabindex="-1" data-p="peacock" aria-label="Peacock"><i data-palette="peacock"></i></button><button class="sw" role="radio" aria-checked="false" tabindex="-1" data-p="ocean" aria-label="Ocean"><i data-palette="ocean"></i></button><button class="sw" role="radio" aria-checked="false" tabindex="-1" data-p="monsoon" aria-label="Monsoon"><i data-palette="monsoon"></i></button><button class="sw" role="radio" aria-checked="false" tabindex="-1" data-p="cobalt" aria-label="Cobalt"><i data-palette="cobalt"></i></button><button class="sw" role="radio" aria-checked="false" tabindex="-1" data-p="midnight" aria-label="Midnight"><i data-palette="midnight"></i></button><button class="sw" role="radio" aria-checked="false" tabindex="-1" data-p="indigo" aria-label="Indigo"><i data-palette="indigo"></i></button><button class="sw" role="radio" aria-checked="false" tabindex="-1" data-p="aurora" aria-label="Aurora"><i data-palette="aurora"></i></button><button class="sw" role="radio" aria-checked="false" tabindex="-1" data-p="royal" aria-label="Royal"><i data-palette="royal"></i></button><button class="sw" role="radio" aria-checked="false" tabindex="-1" data-p="holi" aria-label="Holi"><i data-palette="holi"></i></button><button class="sw" role="radio" aria-checked="false" tabindex="-1" data-p="orchid" aria-label="Orchid"><i data-palette="orchid"></i></button><button class="sw" role="radio" aria-checked="false" tabindex="-1" data-p="jamun" aria-label="Jamun"><i data-palette="jamun"></i></button><button class="sw" role="radio" aria-checked="false" tabindex="-1" data-p="dusk" aria-label="Dusk"><i data-palette="dusk"></i></button><button class="sw" role="radio" aria-checked="false" tabindex="-1" data-p="neon" aria-label="Neon night"><i data-palette="neon"></i></button><button class="sw" role="radio" aria-checked="false" tabindex="-1" data-p="berry" aria-label="Berry"><i data-palette="berry"></i></button><button class="sw" role="radio" aria-checked="false" tabindex="-1" data-p="rose" aria-label="Rose"><i data-palette="rose"></i></button><button class="sw" role="radio" aria-checked="false" tabindex="-1" data-p="graphite" aria-label="Graphite"><i data-palette="graphite"></i></button><button class="sw" role="radio" aria-checked="false" tabindex="-1" data-p="ink" aria-label="Ink and red"><i data-palette="ink"></i></button></div><div class="themes-end"><div class="modes" role="radiogroup" aria-label="Brightness"><button class="mode" role="radio" aria-checked="false" tabindex="-1" data-m="auto">Auto</button><button class="mode" role="radio" aria-checked="false" tabindex="-1" data-m="light">Light</button><button class="mode" role="radio" aria-checked="false" tabindex="-1" data-m="dark">Dark</button></div><button class="btn" data-shuffle>Surprise me</button></div></div>
+<header class="cover case-head">
+  <a class="skip" href="#main">Skip to content</a>
+  <nav class="nav wrap" aria-label="Main">
+    <a class="name" href="index.html">Yashraj Sharma</a>
+    <ul><li><a href="index.html#work">Work</a></li><li class="wide-only"><a href="index.html#skills">Skills</a></li><li class="narrow-hide"><a href="index.html#about">About</a></li><li><a href="resume.html">Résumé</a></li><li class="wide-only"><a href="#contact">Contact</a></li><li><button class="pick" popovertarget="themes" aria-label="Change colours"><i></i><span>Colours</span></button></li></ul>
+  </nav>
+  <div class="wrap">
+    <h1>Did this ad campaign really peak in November?</h1>
+    <p class="lead">No. The first version of this report showed November earning 76% of the year’s revenue. In fact every ad ran that month, and a date mix-up had scattered eleven days across the calendar.</p>
+    <dl class="facts">
+      <div><dt>Data</dt><dd>2,600 ad records</dd></div>
+      <div><dt>Ad spend</dt><dd>$559,000</dd></div>
+      <div><dt>Revenue</dt><dd>$3.9 million, 6.97 times the spend</dd></div>
+      <div><dt>Tools</dt><dd>Python, pandas, Matplotlib, Seaborn</dd></div>
+    </dl>
+    <div class="btns"><a class="btn full" href="https://github.com/yashraj-DS/google_ads_campaign_analysis">Code on GitHub</a><a class="btn" href="https://yashraj-ds.github.io/google_ads_campaign_analysis/">First version of the report</a></div>
+  </div>
+</header>
+
+<main id="main">
+  <article class="case wrap">
+    <section>
+      <h2>The calendar that gave it away</h2>
+      <p>After cleaning, the data held 41 different dates: all 30 days of November, plus the 11th of every other month. No real campaign looks like that.</p>
+      <div class="wide">
+<div class="cal" id="cal">
+        <div class="cal-bar"><p aria-live="polite">Days with ads, as the dates were first read. Why would a campaign run on the 11th of every month?</p><button class="btn full" hidden>Fix the dates</button></div>
+        <svg role="img" aria-label="Calendar of 2024. Ads appear on all 30 days of November and on the 11th of every other month."></svg>
+      </div>
+      </div>
+    </section>
+
+    <section>
+      <h2>What went wrong</h2>
+      <p>The raw file wrote its dates in mixed formats, with 90 different spellings for 30 days. One line of code read all of them day first. That is right for 05-11-2024 and wrong for 2024-11-05, so any day from 1 to 12 could be mistaken for a month.</p>
+      <div class="wide"><pre><code># Before: reads 2024-11-05 as 11 May
+<del>df['Ad_Date'] = pd.to_datetime(df['Ad_Date'], format='mixed', dayfirst=True)</del>
+
+# After: one rule for each way of writing a date
+dates = df['Ad_Date'].str.strip().str.replace('/', '-')
+year_first = dates.str.match(r'\d{4}-')
+df['Ad_Date'] = pd.to_datetime(dates.where(year_first), format='%Y-%m-%d').fillna(
+    pd.to_datetime(dates.where(~year_first), format='%d-%m-%Y'))</code></pre></div>
+    </section>
+
+    <section>
+      <h2>Fixing it overturned the advice</h2>
+      <p>The first version called Tuesday the weakest day and suggested cutting its budget. With the dates fixed, Tuesday does as well as Monday, Wednesday and Friday.</p>
+      <p>The seasonal advice goes too. One month of data can’t show a season.</p>
+      <figure class="wide">
+        <div class="wk">
+          <div><h3>Conversions per day, first version</h3><ul><li><span>Monday</span><span class="bar"><i style="width:73.4%"></i></span><span>455</span></li><li class=hot><span>Tuesday</span><span class="bar"><i style="width:57.6%"></i></span><span>357</span></li><li><span>Wednesday</span><span class="bar"><i style="width:73.9%"></i></span><span>458</span></li><li><span>Thursday</span><span class="bar"><i style="width:71.1%"></i></span><span>441</span></li><li><span>Friday</span><span class="bar"><i style="width:66.1%"></i></span><span>410</span></li><li><span>Saturday</span><span class="bar"><i style="width:64.5%"></i></span><span>400</span></li><li><span>Sunday</span><span class="bar"><i style="width:59.8%"></i></span><span>371</span></li></ul></div>
+          <div><h3>Conversions per day, dates fixed</h3><ul><li><span>Monday</span><span class="bar"><i style="width:91.9%"></i></span><span>570</span></li><li class=hot><span>Tuesday</span><span class="bar"><i style="width:91.9%"></i></span><span>570</span></li><li><span>Wednesday</span><span class="bar"><i style="width:91.6%"></i></span><span>568</span></li><li><span>Thursday</span><span class="bar"><i style="width:98.2%"></i></span><span>609</span></li><li><span>Friday</span><span class="bar"><i style="width:92.1%"></i></span><span>571</span></li><li><span>Saturday</span><span class="bar"><i style="width:89.0%"></i></span><span>552</span></li><li><span>Sunday</span><span class="bar"><i style="width:84.5%"></i></span><span>524</span></li></ul></div>
+        </div>
+        <figcaption class="cap">The fixed figures are rebuilt from the report’s own monthly and weekday totals, by moving each misread day back to November.</figcaption>
+      </figure>
+    </section>
+
+    <section>
+      <h2>What still holds</h2>
+      <p>Totals don’t depend on dates. The campaign brought in $6.97 for every dollar spent.</p>
+      <p>No device stood out, with desktop and tablet at 6.99 and mobile at 6.92. The six keywords were nearly as close. I wouldn’t move budget between them without running a test first.</p>
+      <div class="wide scroll">
+        <table class="grid">
+          <caption>Return by keyword</caption>
+          <thead><tr><th scope="col">Keyword</th><th scope="col">Revenue</th><th scope="col">Cost per click</th><th scope="col">Revenue per $1</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Data analytics course</th><td>$664,696</td><td>$1.51</td><td>$7.09</td></tr>
+            <tr><th scope="row">Data analytics training</th><td>$620,013</td><td>$1.53</td><td>$7.01</td></tr>
+            <tr><th scope="row">Learn data analytics</th><td>$674,831</td><td>$1.60</td><td>$7.01</td></tr>
+            <tr><th scope="row">Data analytics online</th><td>$630,199</td><td>$1.54</td><td>$6.97</td></tr>
+            <tr><th scope="row">Analytics for data</th><td>$640,703</td><td>$1.56</td><td>$6.91</td></tr>
+            <tr><th scope="row">Online data analytics</th><td>$666,043</td><td>$1.55</td><td>$6.83</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section>
+      <h2>Cleaning the rest of the file</h2>
+      <ul class="dots">
+        <li>Merged four spellings of the campaign, four of the city and nine of the three devices.</li>
+        <li>Stripped currency symbols so that costs and sales could be added up.</li>
+        <li>Filled 139 missing sale amounts and 97 missing costs with the column average, which slightly flattens real differences.</li>
+        <li>Added click-through rate, cost per click, cost per lead and return on ad spend.</li>
+      </ul>
+    </section>
+  </article>
+
+  <nav class="wrap next" aria-label="More projects" style="padding-bottom:var(--gap)">
+    <a href="bank-churn.html">Why do customers leave this bank?</a>
+    <a href="loan-approval.html">How strict should a bank be with loans?</a>
+  </nav>
+</main>
+
+<footer class="cover back" id="contact">
+  <div class="wrap">
+    <h2>Hiring a data analyst?</h2>
+    <p class="lead">Send me the role, or a dataset you’d like a second look at. I reply within 24 hours.</p>
+    <a class="mail" href="mailto:yashrajsh1234@gmail.com">yashrajsh1234@gmail.com</a>
+    <div class="btns">
+      <button class="btn full" data-copy="yashrajsh1234@gmail.com">Copy email</button>
+      <a class="btn" href="https://linkedin.com/in/yashraj-sharma-4a87ab348">LinkedIn</a>
+      <a class="btn" href="https://github.com/yashraj-DS">GitHub</a>
+      <a class="btn" href="resume.html">Résumé</a>
+    </div>
+    <div class="foot"><span>Yashraj Sharma, New Delhi</span><button popovertarget="themes">Change colours or dark mode</button></div>
+  </div>
+</footer>
+<script src="site.js"></script>
+</body>
+</html>

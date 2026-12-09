@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How strict should a bank be with loans? Yashraj Sharma</title>
+<meta name="description" content="A loan approval model in Python and scikit-learn, and what happens to good customers when a bank gets stricter.">
+<meta property="og:title" content="How strict should a bank be with loans? Yashraj Sharma">
+<meta property="og:description" content="A loan approval model in Python and scikit-learn, and what happens to good customers when a bank gets stricter.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="img/share.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#047258">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23037434'/%3E%3Cpath d='M8 17l6 6L25 9' fill='none' stroke='%23fff' stroke-width='4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<link rel="preload" href="fonts/AnekLatin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+<script>(function(d){d.classList.add('js');try{var t=localStorage.getItem('ys-theme'),p=localStorage.getItem('ys-palette');if(t&&t!=='auto')d.dataset.theme=t;if(p&&p!=='tea')d.dataset.palette=p}catch(e){}})(document.documentElement)</script>
+</head>
+<body>
+<div class="themes" id="themes" popover aria-labelledby="themes-h"><div class="themes-top"><p id="themes-h">Colours</p><p class="sw-name" aria-hidden="true">Tea garden</p><button class="themes-x" popovertarget="themes" popovertargetaction="hide" aria-label="Close"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div><div class="sws" role="radiogroup" aria-labelledby="themes-h"><button class="sw" role="radio" aria-checked="false" tabindex="-1" data-p="tea" aria-label="Tea garden"><i data-palette="tea"></i></button><button class="sw" role="radio" aria-checked="false" tabindex="-1" data-p="ledger" aria-label="Ledger red"><i data-palette="ledger"></i></button><button class="sw" role="radio" aria-checked="false" tabindex="-1" data-p="ember" aria-label="Ember"><i data-palette="ember"></i></button><button class="sw" role="radio" aria-checked="false" tabindex="-1" data-p="sunset" aria-label="Sunset"><i data-palette="sunset"></i></button><button class="sw" role="radio" aria-checked="false" tabindex="-1" data-p="saffron" aria-label="Saffron"><i data-palette="saffron"></i></button><button class="sw" role="radio" aria-checked="false" tabindex="-1" data-p="chai" aria-label="Chai"><i data-palette="chai"></i></button><button class="sw" role="radio" aria-checked="false" tabindex="-1" data-p="mehendi" aria-label="Mehendi"><i data-palette="mehendi"></i></button><button class="sw" role="radio" aria-checked="false" tabindex="-1" data-p="forest" aria-label="Forest"><i data-palette="forest"></i></button><button class="sw" role="radio" aria-checked="false" tabindex="-1" data-p="emerald" aria-label="Emerald"><i data-palette="emerald"></i></button><button class="sw" role="radio" aria-checked="false" tabindex="-1" data-p="lagoon" aria-label="Lagoon"><i data-palette="lagoon"></i></button><button class="sw" role="radio" aria-checked="false" tabindex="-1" data-p="peacock" aria-label="Peacock"><i data-palette="peacock"></i></button><button class="sw" role="radio" aria-checked="false" tabindex="-1" data-p="ocean" aria-label="Ocean"><i data-palette="ocean"></i></button><button class="sw" role="radio" aria-checked="false" tabindex="-1" data-p="monsoon" aria-label="Monsoon"><i data-palette="monsoon"></i></button><button class="sw" role="radio" aria-checked="false" tabindex="-1" data-p="cobalt" aria-label="Cobalt"><i data-palette="cobalt"></i></button><button class="sw" role="radio" aria-checked="false" tabindex="-1" data-p="midnight" aria-label="Midnight"><i data-palette="midnight"></i></button><button class="sw" role="radio" aria-checked="false" tabindex="-1" data-p="indigo" aria-label="Indigo"><i data-palette="indigo"></i></button><button class="sw" role="radio" aria-checked="false" tabindex="-1" data-p="aurora" aria-label="Aurora"><i data-palette="aurora"></i></button><button class="sw" role="radio" aria-checked="false" tabindex="-1" data-p="royal" aria-label="Royal"><i data-palette="royal"></i></button><button class="sw" role="radio" aria-checked="false" tabindex="-1" data-p="holi" aria-label="Holi"><i data-palette="holi"></i></button><button class="sw" role="radio" aria-checked="false" tabindex="-1" data-p="orchid" aria-label="Orchid"><i data-palette="orchid"></i></button><button class="sw" role="radio" aria-checked="false" tabindex="-1" data-p="jamun" aria-label="Jamun"><i data-palette="jamun"></i></button><button class="sw" role="radio" aria-checked="false" tabindex="-1" data-p="dusk" aria-label="Dusk"><i data-palette="dusk"></i></button><button class="sw" role="radio" aria-checked="false" tabindex="-1" data-p="neon" aria-label="Neon night"><i data-palette="neon"></i></button><button class="sw" role="radio" aria-checked="false" tabindex="-1" data-p="berry" aria-label="Berry"><i data-palette="berry"></i></button><button class="sw" role="radio" aria-checked="false" tabindex="-1" data-p="rose" aria-label="Rose"><i data-palette="rose"></i></button><button class="sw" role="radio" aria-checked="false" tabindex="-1" data-p="graphite" aria-label="Graphite"><i data-palette="graphite"></i></button><button class="sw" role="radio" aria-checked="false" tabindex="-1" data-p="ink" aria-label="Ink and red"><i data-palette="ink"></i></button></div><div class="themes-end"><div class="modes" role="radiogroup" aria-label="Brightness"><button class="mode" role="radio" aria-checked="false" tabindex="-1" data-m="auto">Auto</button><button class="mode" role="radio" aria-checked="false" tabindex="-1" data-m="light">Light</button><button class="mode" role="radio" aria-checked="false" tabindex="-1" data-m="dark">Dark</button></div><button class="btn" data-shuffle>Surprise me</button></div></div>
+<header class="cover case-head">
+  <a class="skip" href="#main">Skip to content</a>
+  <nav class="nav wrap" aria-label="Main">
+    <a class="name" href="index.html">Yashraj Sharma</a>
+    <ul><li><a href="index.html#work">Work</a></li><li class="wide-only"><a href="index.html#skills">Skills</a></li><li class="narrow-hide"><a href="index.html#about">About</a></li><li><a href="resume.html">Résumé</a></li><li class="wide-only"><a href="#contact">Contact</a></li><li><button class="pick" popovertarget="themes" aria-label="Change colours"><i></i><span>Colours</span></button></li></ul>
+  </nav>
+  <div class="wrap">
+    <h1>How strict should a bank be with loans?</h1>
+    <p class="lead">A stricter cut-off looks safer, because fewer risky applicants get through. Up to a point it is. After that, it mostly turns good customers away.</p>
+    <dl class="facts">
+      <div><dt>Data</dt><dd>614 loan applications</dd></div>
+      <div><dt>Models</dt><dd>Logistic regression, KNN, decision tree</dd></div>
+      <div><dt>Tools</dt><dd>Python, pandas, scikit-learn</dd></div>
+    </dl>
+    <div class="btns"><a class="btn full" href="https://github.com/yashraj-DS/SmartLoan-Risk-Model">Code on GitHub</a></div>
+  </div>
+</header>
+
+<main id="main">
+  <article class="case wrap">
+    <section>
+      <h2>Set the cut-off yourself</h2>
+      <p>The model gives every applicant a score from 0 to 1, and the bank lends to anyone above the cut-off. These are the 185 applications I held back for testing, so the model had never seen them.</p>
+      <div class="wide" style="max-width:860px">
+<div class="loan" id="loan">
+          <label for="cut">Drag to set how strict the bank is</label>
+          <input type="range" id="cut" min="0" max="9" step="1" value="0">
+          <div class="loan-ends"><span>Say yes more often</span><span>Say no more often</span></div>
+          <div class="loan-zones"><p><b data-yes>155</b> approved</p><p><b data-no>30</b> refused</p></div>
+          <svg role="img" aria-label="Dots for 185 loan applicants, split into approved and refused"></svg>
+          <div class="key"><span><i></i>Good applicant</span><span><i class="r"></i>Risky applicant</span></div>
+          <p class="loan-out" aria-live="polite">At a cut-off of 0.42, 37 risky applicants get a loan, 2 good ones are turned away, and 76% of approvals are good.</p>
+        </div>
+        <p class="viz-note">Good and risky follow the decision the bank itself made on each application.</p>
+      </div>
+    </section>
+
+    <section>
+      <h2>Stricter stops working at 0.65</h2>
+      <p>At first, raising the cut-off does its job. The share of approvals that are good climbs from 76% to 80%.</p>
+      <p>Then it falls. At 0.72 the bank makes only 9 risky loans, but it has refused 90 of its 120 good customers, and its approvals are barely more reliable than where it started.</p>
+      <figure class="wide line" id="precision">
+        <p class="fig-title">Share of approved applicants who are good</p>
+        <svg role="img" aria-label="Line chart. The share of good approvals is 76% at a cut-off of 0.42, peaks at 80% at 0.65, and drops to 62% at 0.80."></svg>
+      </figure>
+    </section>
+
+    <section>
+      <h2>How I built it</h2>
+      <ol class="steps">
+        <li><b>Decided what a mistake costs.</b> Refusing a good applicant loses a sale. Approving a risky one loses the money. I treated the second as worse and judged models on how many of their approvals were good.</li>
+        <li><b>Cleaned the data.</b> Seven columns had gaps, which I filled with the most common or average value.</li>
+        <li><b>Kept the outliers.</b> The very high incomes were real. I added applicant and co-applicant income together and took the log, which cut the skew from 5.6 to 1.1.</li>
+        <li><b>Compared three models,</b> each with five ways of scaling the data. Logistic regression came out ahead.</li>
+        <li><b>Tuned the winner</b> with a grid search, then tested ten cut-offs.</li>
+      </ol>
+      <div class="wide scroll">
+        <table class="grid">
+          <caption>The three models before tuning</caption>
+          <thead><tr><th scope="col">Model</th><th scope="col">Accuracy</th><th scope="col">Approvals that are good</th><th scope="col">Good customers approved</th></tr></thead>
+          <tbody>
+            <tr class="hit"><th scope="row">Logistic regression</th><td>78.9%</td><td>76.1%</td><td>98.3%</td></tr>
+            <tr><th scope="row">K-nearest neighbours</th><td>75.1%</td><td>75.0%</td><td>92.5%</td></tr>
+            <tr><th scope="row">Decision tree</th><td>69.7%</td><td>78.6%</td><td>73.3%</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p style="margin-top:32px">One field mattered far more than the rest. Applicants with a credit history were approved 80% of the time. Without one, it was 8%.</p>
+    </section>
+
+    <section>
+      <h2>What I’d tell the bank</h2>
+      <p>Pick the cut-off that matches how much risk you want this quarter, and don’t go past 0.65.</p>
+      <div class="wide scroll">
+        <table class="grid">
+          <caption>Three settings, tested on 185 applications</caption>
+          <thead><tr><th scope="col">If you want to</th><th scope="col">Cut-off</th><th scope="col">Loans approved</th><th scope="col">Risky loans</th><th scope="col">Good customers refused</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Grow</th><td>0.42</td><td>155</td><td>37</td><td>2</td></tr>
+            <tr class="hit"><th scope="row">Balance both</th><td>0.60</td><td>104</td><td>21</td><td>37</td></tr>
+            <tr><th scope="row">Protect capital</th><td>0.65</td><td>87</td><td>17</td><td>50</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section>
+      <h2>What this can’t tell you</h2>
+      <ul class="dots">
+        <li>Good and risky mean what the bank decided at the time. The data doesn’t say who paid their loan back.</li>
+        <li>185 applications is a small test. A handful either way would move these percentages.</li>
+        <li>I compared cut-offs on those same 185, so expect slightly weaker results on new applicants.</li>
+      </ul>
+    </section>
+  </article>
+
+  <nav class="wrap next" aria-label="More projects" style="padding-bottom:var(--gap)">
+    <a href="google-ads.html">Did this ad campaign really peak in November?</a>
+    <a href="bank-churn.html">Why do customers leave this bank?</a>
+  </nav>
+</main>
+
+<footer class="cover back" id="contact">
+  <div class="wrap">
+    <h2>Hiring a data analyst?</h2>
+    <p class="lead">Send me the role, or a dataset you’d like a second look at. I reply within 24 hours.</p>
+    <a class="mail" href="mailto:yashrajsh1234@gmail.com">yashrajsh1234@gmail.com</a>
+    <div class="btns">
+      <button class="btn full" data-copy="yashrajsh1234@gmail.com">Copy email</button>
+      <a class="btn" href="https://linkedin.com/in/yashraj-sharma-4a87ab348">LinkedIn</a>
+      <a class="btn" href="https://github.com/yashraj-DS">GitHub</a>
+      <a class="btn" href="resume.html">Résumé</a>
+    </div>
+    <div class="foot"><span>Yashraj Sharma, New Delhi</span><button popovertarget="themes">Change colours or dark mode</button></div>
+  </div>
+</footer>
+<script src="site.js"></script>
+</body>
+</html>
